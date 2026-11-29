@@ -253,6 +253,11 @@ function Index() {
           <p className="course-author-intro">
             నా నుండి విలువ పొందడానికి మీకు ఎలాంటి సమస్య ఉండదని నేను ఖచ్చితంగా అనుకుంటున్నాను
           </p>
+          <div className="course-book-review-grid">
+            {bookReviews.map((image, index) => (
+              <img src={image} alt="" key={index} loading="lazy" />
+            ))}
+          </div>
           <div className="course-mentor-layout">
             <img className="course-mentor-image" src={mentorPortrait.url} alt="" loading="lazy" />
             <div className="course-mentor-copy">
