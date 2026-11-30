@@ -98,145 +98,183 @@ function Index() {
 
   return (
     <main className="course-page">
-      <section className="course-hero course-container">
-        <div className="course-hero-copy">
-          <h1>మంచి స్టాక్‌లను ఎంచుకోవడం మరియు మరింత లాభoగా సంపాదించడం నేర్చుకోండి</h1>
-          <p className="course-proof">
-            విజయానికి రహస్యం:  88,400+ మంది మ సలహాలు ద్వార నేర్చుకుని సంతోషం గా ఉన్నారు
-          </p>
-        </div>
-
-        <div className="course-video course-hero-video">
-          <iframe
-            src="https://www.youtube.com/embed/ew7WqEDmF7E?enablejsapi=1"
-            title="YouTube video player"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
-        </div>
-
-        <aside className="course-registration" id="hero-3">
-          <p className="course-registration-intro">Join now to make your portfolio look green</p>
-          <h2>Register Now</h2>
-          <form action="https://courses.ganeshkomma.com/teluguffcty/" method="get">
-            <label className="course-field">
-              <span>First Name</span>
-              <input name="first_name" placeholder="First Name" required />
-            </label>
-            <label className="course-field">
-              <span>Email</span>
-              <input name="email" type="email" placeholder="Email" required />
-            </label>
-            <label className="course-field">
-              <span>WhatsApp Number</span>
-              <input name="whatsapp_number" inputMode="tel" placeholder="WhatsApp Number" required />
-            </label>
-            <label className="course-field">
-              <span>City</span>
-              <input name="city" placeholder="City" required />
-            </label>
-            <Button className="course-action course-form-submit" size="lg" type="submit">
-              SIGN UP FREE NOW
-            </Button>
-          </form>
-          <p className="course-price-line">
-            Actual Price <del>Rs 2999</del> <span>Its Free For You,</span>
-          </p>
-          <div className="course-countdown">
-            <p>OFFER WILL END IN</p>
-            <p aria-live="off" className="course-countdown-value">
-              {minutes} : {seconds}
+      <section className="course-hero-section">
+        <div className="course-container course-hero">
+          <header className="course-hero-header">
+            <h1>మంచి స్టాక్‌లను ఎంచుకోవడం మరియు మరింత లాభoగా సంపాదించడం నేర్చుకోండి</h1>
+            <p className="course-proof">
+              విజయానికి రహస్యం:  88,400+ మంది మ సలహాలు ద్వార నేర్చుకుని సంతోషం గా ఉన్నారు
             </p>
+          </header>
+
+          <div className="course-hero-stage">
+            <div className="course-hero-media">
+              <div className="course-video course-hero-video">
+                <iframe
+                  src="https://www.youtube.com/embed/ew7WqEDmF7E?enablejsapi=1"
+                  title="YouTube video player"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+              <div className="course-hero-meta-strip">
+                <div className="course-countdown">
+                  <p>OFFER WILL END IN</p>
+                  <p aria-live="off" className="course-countdown-value">
+                    {minutes} : {seconds}
+                  </p>
+                </div>
+                <div className="course-hero-meta-right">
+                  <p className="course-price-line">
+                    Actual Price <del>Rs 2999</del> <span>Its Free For You,</span>
+                  </p>
+                  <p className="course-date">Date : 29th November (Sunday) | Time : 1:30 PM</p>
+                </div>
+              </div>
+            </div>
+
+            <aside className="course-registration" id="hero-3">
+              <div className="course-registration-header">
+                <p className="course-registration-intro">Join now to make your portfolio look green</p>
+                <h2>Register Now</h2>
+              </div>
+              <form action="https://courses.ganeshkomma.com/teluguffcty/" method="get">
+                <div className="course-form-grid">
+                  <label className="course-field">
+                    <span>First Name</span>
+                    <input name="first_name" placeholder="First Name" required />
+                  </label>
+                  <label className="course-field">
+                    <span>Email</span>
+                    <input name="email" type="email" placeholder="Email" required />
+                  </label>
+                  <label className="course-field">
+                    <span>WhatsApp Number</span>
+                    <input
+                      name="whatsapp_number"
+                      inputMode="tel"
+                      placeholder="WhatsApp Number"
+                      required
+                    />
+                  </label>
+                  <label className="course-field">
+                    <span>City</span>
+                    <input name="city" placeholder="City" required />
+                  </label>
+                </div>
+                <Button className="course-action course-form-submit" size="lg" type="submit">
+                  SIGN UP FREE NOW
+                </Button>
+              </form>
+            </aside>
           </div>
-          <p className="course-date">Date : 29th November (Sunday) | Time : 1:30 PM</p>
-        </aside>
+        </div>
       </section>
 
-      <div className="course-divider-band">
-        <div className="course-container">
-          ఈ వెబ్‌నార్‌లో మీరు నేర్చుకునేది ఇక్కడ ఉంది
-        </div>
-      </div>
-
-      <section className="course-section course-light-section">
-        <div className="course-container course-highlights">
-          <img className="course-highlights-image" src={lessonHighlights} alt="" />
-          <RegisterPrompt message={freeBonusMessage} />
+      <section className="course-section course-light-section course-highlights-section">
+        <div className="course-container course-highlights-split">
+          <div className="course-highlights-rail">
+            <h2 className="course-rail-heading">ఈ వెబ్‌నార్‌లో మీరు నేర్చుకునేది ఇక్కడ ఉంది</h2>
+            <RegisterPrompt message={freeBonusMessage} align="start" />
+          </div>
+          <div className="course-highlights-frame">
+            <img className="course-highlights-image" src={lessonHighlights} alt="" />
+          </div>
         </div>
       </section>
 
       <section className="course-section course-bonus-section">
         <div className="course-container">
-          <h2 className="course-section-heading course-accent-heading">
-            రూ. 9999/- విలువైన బోనస్‌లను అన్‌లాక్ చేయడానికి ఈరోజే నమోదు చేసుకోండి
-          </h2>
+          <div className="course-split-header">
+            <h2 className="course-section-heading course-accent-heading">
+              రూ. 9999/- విలువైన బోనస్‌లను అన్‌లాక్ చేయడానికి ఈరోజే నమోదు చేసుకోండి
+            </h2>
+            <RegisterPrompt message={freeBonusMessage} align="end" />
+          </div>
           <div className="course-bonus-grid">
             {bonusCards.map((bonus) => (
               <article className="course-bonus-item" key={bonus.text}>
-                <img src={bonus.image} alt="" />
+                <div className="course-bonus-media">
+                  <img src={bonus.image} alt="" />
+                </div>
                 <p>{bonus.text}</p>
               </article>
             ))}
           </div>
-          <RegisterPrompt message={freeBonusMessage} />
         </div>
       </section>
 
       <section className="course-section course-attendee-section">
         <div className="course-container">
-          <h2 className="course-section-heading course-accent-heading">
-            Here are some of the reviews of my
-            <br />
-            Webinar Attendees!
-          </h2>
-          <div className="course-video-grid">
-            {attendeeVideos.map((videoId) => (
-              <div className="course-video course-review-video" key={videoId}>
-                <iframe
-                  src={`https://www.youtube.com/embed/${videoId}?enablejsapi=1`}
-                  title="YouTube video player"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </div>
-            ))}
+          <div className="course-split-header">
+            <h2 className="course-section-heading course-accent-heading">
+              Here are some of the reviews of my
+              <br />
+              Webinar Attendees!
+            </h2>
+            <RegisterPrompt message={freeBonusMessage} align="end" />
           </div>
-          <div className="course-review-grid">
-            {attendeeReviews.map((image, index) => (
-              <img src={image} alt="" key={index} loading="lazy" />
-            ))}
+          <div className="course-proof-arena">
+            <div className="course-video-grid">
+              {attendeeVideos.map((videoId) => (
+                <div className="course-video course-review-video" key={videoId}>
+                  <iframe
+                    src={`https://www.youtube.com/embed/${videoId}?enablejsapi=1`}
+                    title="YouTube video player"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="course-review-grid">
+              {attendeeReviews.map((image, index) => (
+                <div className="course-review-card" key={index}>
+                  <img src={image} alt="" loading="lazy" />
+                </div>
+              ))}
+            </div>
           </div>
-          <RegisterPrompt message={freeBonusMessage} />
         </div>
       </section>
 
       <section className="course-section course-process-section">
-        <div className="course-container course-process-content">
-          <h2 className="course-section-heading course-accent-heading">
-            FFC వెబ్నార్ ఎలా పని చేస్తుంది?
-          </h2>
-          <p className="course-body-copy">
-            విద్యార్థులకు, పని చేసే వారికి అత్యంత సౌకర్యవంతంగా ఉండేలా వెబ్‌నార్ రూపొందించబడింది లైవ్
-            ఫైనాన్షియల్ ఫ్రీడమ్ ఛాలెంజ్ వర్క్‌షాప్ కోసం రిజిస్టర్ నౌ బటన్ &amp; రిజిస్టర్ ఇప్పుడేపై
-            క్లిక్ చేయండి. FFC గ్రూప్‌లో చేరండి
-          </p>
-          <img className="course-steps-image" src={workshopSteps} alt="" loading="lazy" />
-          <RegisterPrompt />
+        <div className="course-container course-process-split">
+          <div className="course-process-copy">
+            <h2 className="course-section-heading course-accent-heading">
+              FFC వెబ్నార్ ఎలా పని చేస్తుంది?
+            </h2>
+            <p className="course-body-copy">
+              విద్యార్థులకు, పని చేసే వారికి అత్యంత సౌకర్యవంతంగా ఉండేలా వెబ్‌నార్ రూపొందించబడింది లైవ్
+              ఫైనాన్షియల్ ఫ్రీడమ్ ఛాలెంజ్ వర్క్‌షాప్ కోసం రిజిస్టర్ నౌ బటన్ &amp; రిజిస్టర్ ఇప్పుడేపై
+              క్లిక్ చేయండి. FFC గ్రూప్‌లో చేరండి
+            </p>
+            <RegisterPrompt align="start" />
+          </div>
+          <div className="course-steps-frame">
+            <img className="course-steps-image" src={workshopSteps} alt="" loading="lazy" />
+          </div>
         </div>
       </section>
 
       <section className="course-section course-light-section course-strategy-section">
         <div className="course-container">
-          <h2 className="course-section-heading">
-            ఈ FFC వర్క్‌షాప్ మీకు ఎలా సహాయపడుతుంది?
-          </h2>
-          <div className="course-strategy-grid">
-            {strategyImages.map((image, index) => (
-              <img src={image} alt="" key={index} loading="lazy" />
-            ))}
+          <div className="course-split-header course-split-header-light">
+            <h2 className="course-section-heading">
+              ఈ FFC వర్క్‌షాప్ మీకు ఎలా సహాయపడుతుంది?
+            </h2>
+            <RegisterPrompt align="end" />
           </div>
-          <RegisterPrompt />
+          <div className="course-strategy-tray">
+            <div className="course-strategy-grid">
+              {strategyImages.map((image, index) => (
+                <div className="course-strategy-card" key={index}>
+                  <img src={image} alt="" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -244,17 +282,7 @@ function Index() {
 
       <section className="course-section course-light-section course-author-section">
         <div className="course-container">
-          <h2 className="course-author-kicker">#No 1 Amazon Best Selling Author</h2>
-          <p className="course-author-intro">
-            నా నుండి విలువ పొందడానికి మీకు ఎలాంటి సమస్య ఉండదని నేను ఖచ్చితంగా అనుకుంటున్నాను
-          </p>
-          <div className="course-book-review-grid">
-            {bookReviews.map((image, index) => (
-              <img src={image} alt="" key={index} loading="lazy" />
-            ))}
-          </div>
           <div className="course-mentor-layout">
-            <img className="course-mentor-image" src={mentorPortrait} alt="" loading="lazy" />
             <div className="course-mentor-copy">
               <p className="course-mentor-label">Meet your Mentor</p>
               <h2>GANESH KOMMA</h2>
@@ -275,30 +303,56 @@ function Index() {
               <p>Let’s start your journey towards financial freedom — together.</p>
               <p className="course-mentor-signoff">Learn, Grow &amp; Become Financially Free!</p>
             </div>
+            <div className="course-mentor-pedestal">
+              <img className="course-mentor-image" src={mentorPortrait} alt="" loading="lazy" />
+            </div>
+          </div>
+
+          <div className="course-author-books">
+            <div className="course-author-books-header">
+              <h2 className="course-author-kicker">#No 1 Amazon Best Selling Author</h2>
+              <p className="course-author-intro">
+                నా నుండి విలువ పొందడానికి మీకు ఎలాంటి సమస్య ఉండదని నేను ఖచ్చితంగా అనుకుంటున్నాను
+              </p>
+            </div>
+            <div className="course-book-review-grid">
+              {bookReviews.map((image, index) => (
+                <div className="course-book-review-card" key={index}>
+                  <img src={image} alt="" loading="lazy" />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       <section className="course-guarantee-section">
-        <div className="course-guarantee-band">100% Satisfaction Guaranteed</div>
-        <div className="course-container course-offer">
-          <p>
-            Available Now: <del>₹299/-</del> Now FREE
-          </p>
-          <RegisterPrompt message={freeBonusMessage} />
+        <div className="course-container">
+          <div className="course-guarantee-card">
+            <div className="course-guarantee-copy">
+              <div className="course-guarantee-band">100% Satisfaction Guaranteed</div>
+              <p className="course-offer-line">
+                Available Now: <del>₹299/-</del> Now FREE
+              </p>
+            </div>
+            <RegisterPrompt message={freeBonusMessage} align="end" />
+          </div>
         </div>
       </section>
 
       <section className="course-section course-faq-section">
-        <div className="course-container course-faq-content">
-          <h2 className="course-section-heading course-accent-heading">
-            ప్రశ్నలు ఉన్నాయా? మా వద్ద సమాధానాలు ఉన్నాయి
-          </h2>
-          <p className="course-body-copy">
-            నేను అన్ని ప్రశ్నలకు సమాధానమివ్వడానికి నా వంతు ప్రయత్నం చేసాను. తదుపరి ప్రశ్నల కోసం,
-            దయచేసి నాకు connect@ganeshkomma.comలో ఇమెయిల్ పంపండి నా అద్భుతమైన మద్దతు బృందం 6 గంటల్లో
-            ప్రత్యుత్తరం ఇస్తుంది
-          </p>
+        <div className="course-container course-faq-split">
+          <div className="course-faq-sidebar">
+            <h2 className="course-section-heading course-accent-heading">
+              ప్రశ్నలు ఉన్నాయా? మా వద్ద సమాధానాలు ఉన్నాయి
+            </h2>
+            <p className="course-body-copy">
+              నేను అన్ని ప్రశ్నలకు సమాధానమివ్వడానికి నా వంతు ప్రయత్నం చేసాను. తదుపరి ప్రశ్నల కోసం,
+              దయచేసి నాకు connect@ganeshkomma.comలో ఇమెయిల్ పంపండి నా అద్భుతమైన మద్దతు బృందం 6 గంటల్లో
+              ప్రత్యుత్తరం ఇస్తుంది
+            </p>
+            <RegisterPrompt message={freeBonusMessage} align="start" />
+          </div>
           <div className="course-faq-list">
             <details open>
               <summary>క్లాస్ ఎప్పుడు ప్రారంభమవుతుంది?</summary>
@@ -335,31 +389,42 @@ function Index() {
               </p>
             </details>
           </div>
-          <RegisterPrompt message={freeBonusMessage} />
         </div>
       </section>
 
       <footer className="course-footer">
         <div className="course-container">
-          <div className="course-footer-mark">FINANCIAL FREEDOM CHALLENGE</div>
-          <div className="course-footer-mark course-footer-byline">BY GANESH KOMMA</div>
-          <RegisterPrompt />
-          <p className="course-copyright">© GKCS 2025. All Rights Reserved.</p>
-          <nav className="course-footer-links">
-            <a href="https://courses.ganeshkomma.com/privacy-policy/">Privacy Policy</a>
-            <a href="https://courses.ganeshkomma.com/refund-policy/">Refund Policy</a>
-            <a href="https://courses.ganeshkomma.com/terms-of-use/">Terms of Use</a>
-            <a href="https://courses.ganeshkomma.com/earnings-disclaimer/">Earnings Disclaimer</a>
-          </nav>
+          <div className="course-footer-top">
+            <div className="course-footer-brand">
+              <div className="course-footer-mark">FINANCIAL FREEDOM CHALLENGE</div>
+              <div className="course-footer-mark course-footer-byline">BY GANESH KOMMA</div>
+            </div>
+            <RegisterPrompt align="end" />
+          </div>
+          <div className="course-footer-bottom">
+            <p className="course-copyright">© GKCS 2025. All Rights Reserved.</p>
+            <nav className="course-footer-links">
+              <a href="https://courses.ganeshkomma.com/privacy-policy/">Privacy Policy</a>
+              <a href="https://courses.ganeshkomma.com/refund-policy/">Refund Policy</a>
+              <a href="https://courses.ganeshkomma.com/terms-of-use/">Terms of Use</a>
+              <a href="https://courses.ganeshkomma.com/earnings-disclaimer/">Earnings Disclaimer</a>
+            </nav>
+          </div>
         </div>
       </footer>
     </main>
   );
 }
 
-function RegisterPrompt({ message }: { message?: string }) {
+function RegisterPrompt({
+  message,
+  align = "center",
+}: {
+  message?: string;
+  align?: "start" | "center" | "end";
+}) {
   return (
-    <div className="course-register-prompt">
+    <div className={`course-register-prompt course-register-prompt--${align}`}>
       <Button asChild className="course-action" size="lg">
         <a href="#hero-3">Register Now For FREE</a>
       </Button>

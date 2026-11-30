@@ -164,7 +164,7 @@
 
 .course-page {
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: clip;
   background: var(--background);
   color: var(--foreground);
 }
@@ -174,44 +174,79 @@
   margin-inline: auto;
 }
 
+/* ---------- Hero: Full-Width Editorial Header + 2-Col Stage ---------- */
+.course-hero-section {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(
+      60rem 28rem at 15% 0%,
+      color-mix(in oklab, var(--course-gold) 10%, transparent),
+      transparent 70%
+    ),
+    var(--background);
+}
+
 .course-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.82fr);
-  grid-template-areas:
-    "intro form"
-    "video form";
-  align-items: start;
-  gap: 2.25rem 3.25rem;
-  padding-block: 4.5rem 4rem;
+  gap: 2.25rem;
+  padding-block: 3.25rem 4rem;
 }
 
-.course-hero-copy {
-  grid-area: intro;
-  padding-top: 1.2rem;
+.course-hero-header {
+  display: grid;
+  gap: 1.15rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
 }
 
-.course-hero-copy h1 {
-  max-width: 48rem;
+.course-hero-header h1 {
+  max-width: 66rem;
   margin: 0;
   color: var(--course-gold);
-  font-size: 3.6rem;
+  font-size: clamp(2.15rem, 4.2vw, 3.55rem);
   font-weight: 800;
-  line-height: 1.34;
+  line-height: 1.28;
   text-wrap: balance;
 }
 
 .course-proof {
-  margin: 1.6rem 0 0;
-  font-size: 1.15rem;
+  justify-self: start;
+  margin: 0;
+  padding: 0.55rem 1rem;
+  border-left: 3px solid var(--course-gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--course-surface);
+  color: var(--foreground);
+  font-size: 1.05rem;
   font-weight: 700;
-  line-height: 1.7;
+  line-height: 1.6;
+}
+
+.course-hero-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(21rem, 0.85fr);
+  align-items: stretch;
+  gap: 2rem;
+}
+
+.course-hero-media {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
 }
 
 .course-video {
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--course-surface);
+}
+
+.course-hero-video {
+  border-color: color-mix(in oklab, var(--course-gold) 35%, var(--border));
+  box-shadow: 0 1.25rem 3rem -1.5rem color-mix(in oklab, var(--course-gold) 22%, transparent);
 }
 
 .course-video iframe {
@@ -221,58 +256,131 @@
   border: 0;
 }
 
-.course-hero-video {
-  grid-area: video;
-  align-self: stretch;
-}
-
-.course-registration {
-  grid-area: form;
-  padding: 1.8rem;
+.course-hero-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.05rem 1.35rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--course-surface);
-  text-align: center;
 }
 
-.course-registration-intro {
-  margin: 0 0 1.2rem;
-  font-size: 1.05rem;
+.course-countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+}
+
+.course-countdown p {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+}
+
+.course-countdown-value {
+  color: var(--course-red) !important;
+  font-size: 2.15rem !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-shadow: 0 0 1.2rem color-mix(in oklab, var(--course-red) 40%, transparent);
+}
+
+.course-hero-meta-right {
+  display: grid;
+  gap: 0.2rem;
+  text-align: right;
+}
+
+.course-price-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.course-price-line span {
+  color: var(--course-red);
+}
+
+.course-date {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.5;
 }
 
+.course-registration {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.75rem;
+  border: 1px solid color-mix(in oklab, var(--course-gold) 45%, var(--border));
+  border-top: 4px solid var(--course-gold);
+  border-radius: var(--radius-lg);
+  background: var(--course-surface);
+  text-align: left;
+}
+
+.course-registration-header {
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.course-registration-intro {
+  margin: 0 0 0.45rem;
+  color: var(--course-gold);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
 .course-registration h2 {
-  margin: 0 0 1.35rem;
-  font-size: 2.2rem;
-  line-height: 1.25;
+  margin: 0;
+  font-size: 1.95rem;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .course-registration form {
   display: grid;
-  gap: 0.8rem;
-  text-align: left;
+  gap: 1.1rem;
+}
+
+.course-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
 }
 
 .course-field {
   display: grid;
   gap: 0.35rem;
   color: var(--foreground);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
 }
 
 .course-field input {
   width: 100%;
   min-width: 0;
-  height: 3.25rem;
-  padding: 0 1rem;
+  height: 3.1rem;
+  padding: 0 0.9rem;
   border: 1px solid var(--border);
-  border-radius: 0.2rem;
+  border-radius: var(--radius-sm);
   outline: none;
   background: var(--course-paper);
   color: var(--course-ink);
-  font-size: 1rem;
+  font-size: 0.96rem;
 }
 
 .course-field input:focus-visible {
@@ -286,8 +394,8 @@
 }
 
 .course-action {
-  min-height: 3.6rem;
-  padding-inline: 1.5rem;
+  min-height: 3.5rem;
+  padding-inline: 1.65rem;
   border: 0;
   border-radius: 999px;
   background: var(--primary);
@@ -300,64 +408,16 @@
 
 .course-action:hover {
   background: var(--primary);
-  filter: brightness(1.05);
+  filter: brightness(1.06);
   transform: translateY(-1px);
 }
 
 .course-form-submit {
   width: 100%;
-  margin-top: 0.15rem;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
-.course-price-line {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.45rem;
-  margin: 1.25rem 0 0;
-  font-weight: 700;
-}
-
-.course-price-line span {
-  color: var(--course-red);
-}
-
-.course-countdown {
-  margin-top: 2rem;
-}
-
-.course-countdown p {
-  margin: 0;
-  font-size: 1.2rem;
-  font-weight: 800;
-}
-
-.course-countdown-value {
-  color: var(--course-red);
-  font-size: 3.1rem !important;
-  line-height: 1.1;
-  letter-spacing: 0;
-  text-shadow: 0 0 1.2rem color-mix(in oklab, var(--course-red) 40%, transparent);
-}
-
-.course-date {
-  margin: 1rem 0 0;
-  font-weight: 700;
-  line-height: 1.6;
-}
-
-.course-divider-band,
-.course-question-band {
-  padding: 1.2rem 1rem;
-  background: var(--course-band);
-  color: var(--course-gold);
-  font-size: 1.8rem;
-  font-weight: 800;
-  line-height: 1.5;
-  text-align: center;
-}
-
+/* ---------- Shared Section & Header Utilities ---------- */
 .course-section {
   padding-block: 4.75rem;
 }
@@ -367,51 +427,11 @@
   color: var(--course-ink);
 }
 
-.course-highlights {
-  display: grid;
-  justify-items: center;
-  gap: 2rem;
-}
-
-.course-highlights-image {
-  display: block;
-  width: min(100%, 55rem);
-  height: auto;
-  border-radius: var(--radius);
-}
-
-.course-register-prompt {
-  display: grid;
-  justify-items: center;
-  gap: 0.8rem;
-  margin-top: 2rem;
-  text-align: center;
-}
-
-.course-register-prompt .course-action {
-  min-width: 13.5rem;
-}
-
-.course-register-prompt p {
-  max-width: 46rem;
-  margin: 0;
-  color: var(--course-gold);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.8;
-}
-
-.course-light-section .course-register-prompt p {
-  color: var(--course-ink);
-}
-
 .course-section-heading {
-  max-width: 60rem;
-  margin: 0 auto 2.4rem;
-  font-size: 2.55rem;
+  margin: 0;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
   font-weight: 800;
-  line-height: 1.42;
-  text-align: center;
+  line-height: 1.38;
   text-wrap: balance;
 }
 
@@ -419,100 +439,258 @@
   color: var(--course-gold);
 }
 
+.course-split-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: end;
+  gap: 1.5rem 2.5rem;
+  padding-bottom: 2rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.course-split-header-light {
+  border-bottom-color: color-mix(in oklab, var(--course-ink) 16%, transparent);
+}
+
+.course-register-prompt {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.course-register-prompt--start {
+  justify-items: start;
+  text-align: left;
+}
+
+.course-register-prompt--end {
+  justify-items: end;
+  text-align: right;
+}
+
+.course-register-prompt .course-action {
+  min-width: 13.5rem;
+}
+
+.course-register-prompt p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--course-gold);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.course-light-section .course-register-prompt p,
+.course-process-section .course-register-prompt p,
+.course-strategy-section .course-register-prompt p,
+.course-guarantee-section .course-register-prompt p,
+.course-footer .course-register-prompt p {
+  color: var(--course-ink);
+}
+
+.course-guarantee-card .course-register-prompt p {
+  color: var(--course-gold);
+}
+
+/* ---------- Section 2: Highlights Sticky Split ---------- */
+.course-highlights-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: start;
+  gap: 3rem;
+}
+
+.course-highlights-rail {
+  position: sticky;
+  top: 2.5rem;
+  display: grid;
+  gap: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 4px solid var(--course-gold);
+}
+
+.course-rail-heading {
+  margin: 0;
+  color: var(--course-ink);
+  font-size: clamp(1.9rem, 3vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.38;
+  text-wrap: balance;
+}
+
+.course-highlights-frame {
+  padding: 0.85rem;
+  border: 1px solid color-mix(in oklab, var(--course-ink) 12%, transparent);
+  border-radius: var(--radius-xl);
+  background: var(--background);
+  box-shadow: 0 1.5rem 3rem -1.75rem color-mix(in oklab, var(--course-ink) 35%, transparent);
+}
+
+.course-highlights-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- Section 3: Horizontal Media Bonus Bento ---------- */
 .course-bonus-section {
   background: var(--background);
 }
 
 .course-bonus-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .course-bonus-item {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
   align-items: center;
-  padding: 1.1rem;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: 1.35rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--course-surface);
-  text-align: center;
+  text-align: left;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.course-bonus-item:hover {
+  border-color: color-mix(in oklab, var(--course-gold) 65%, var(--border));
+  transform: translateY(-2px);
+}
+
+.course-bonus-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem;
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--background) 80%, transparent);
 }
 
 .course-bonus-item img {
   display: block;
-  width: min(100%, 13rem);
-  height: 15.5rem;
+  width: 100%;
+  height: 11.5rem;
   object-fit: contain;
 }
 
 .course-bonus-item p {
-  margin: 1rem 0 0;
+  margin: 0;
   color: var(--foreground);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
+/* ---------- Section 4: Side-by-Side Watch & Read Proof Arena ---------- */
 .course-attendee-section {
   background: var(--course-review-background);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.course-proof-arena {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: 1.5rem;
 }
 
 .course-video-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.2rem;
+  gap: 1rem;
 }
 
 .course-review-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 1.2rem;
-  margin-top: 1.5rem;
+  gap: 1rem;
 }
 
-.course-review-grid img {
+.course-review-card {
+  overflow: hidden;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--course-surface);
+}
+
+.course-review-card img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: var(--radius-sm);
 }
 
+/* ---------- Section 5: Reversed Process Split ---------- */
 .course-process-section {
   background: var(--course-paper);
   color: var(--course-ink);
 }
 
-.course-process-content {
+.course-process-split {
   display: grid;
-  justify-items: center;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+.course-process-copy {
+  display: grid;
+  gap: 1.35rem;
+  padding-left: 1.5rem;
+  border-left: 4px solid var(--course-gold);
+}
+
+.course-process-copy .course-accent-heading {
+  color: var(--course-ink);
 }
 
 .course-body-copy {
-  max-width: 68rem;
-  margin: 0 auto 2rem;
-  font-size: 1.1rem;
+  margin: 0;
+  font-size: 1.06rem;
   font-weight: 500;
-  line-height: 1.9;
-  text-align: center;
+  line-height: 1.85;
+}
+
+.course-steps-frame {
+  padding: 0.85rem;
+  border-radius: var(--radius-xl);
+  background: var(--background);
+  border: 1px solid color-mix(in oklab, var(--course-ink) 15%, transparent);
 }
 
 .course-steps-image {
   display: block;
-  width: min(100%, 68rem);
+  width: 100%;
   height: auto;
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
 }
 
-.course-process-section .course-register-prompt p {
-  color: var(--course-ink);
+/* ---------- Section 6: Dark-Framed Strategy Tray ---------- */
+.course-strategy-section {
+  border-top: 1px solid color-mix(in oklab, var(--course-ink) 12%, transparent);
 }
 
 .course-strategy-section .course-section-heading {
   color: var(--course-ink);
+}
+
+.course-strategy-tray {
+  padding: 1.5rem;
+  border-radius: var(--radius-xl);
+  background: var(--background);
+  border: 1px solid var(--border);
 }
 
 .course-strategy-grid {
@@ -522,74 +700,61 @@
   gap: 1.25rem;
 }
 
-.course-strategy-grid img {
+.course-strategy-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--course-surface);
+}
+
+.course-strategy-card img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius);
 }
 
-.course-strategy-section .course-register-prompt p {
-  color: var(--course-ink);
-}
-
+/* ---------- Section 7: Question Threshold + Reversed Mentor & Book Proof ---------- */
 .course-question-band {
-  background: var(--background);
-  color: var(--foreground);
+  padding: 1.35rem 1rem;
+  background: var(--course-band);
+  color: var(--course-gold);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
 }
 
 .course-author-section {
-  padding-top: 4rem;
-}
-
-.course-author-kicker {
-  margin: 0;
-  color: var(--course-gold);
-  font-size: 1.7rem;
-  font-weight: 800;
-  text-align: center;
-}
-
-.course-author-intro {
-  max-width: 58rem;
-  margin: 1rem auto 3rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.7;
-  text-align: center;
-}
-
-.course-book-review-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.2rem;
-  max-width: 66rem;
-  margin: 0 auto 3rem;
-}
-
-.course-book-review-grid img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-sm);
+  padding-block: 4.5rem 3.5rem;
 }
 
 .course-mentor-layout {
   display: grid;
-  grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 0.85fr);
   align-items: center;
   gap: 3rem;
-  max-width: 66rem;
-  margin-inline: auto;
+}
+
+.course-mentor-pedestal {
+  padding: 1.5rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid color-mix(in oklab, var(--course-gold) 45%, var(--border));
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      color-mix(in oklab, var(--course-gold) 18%, transparent),
+      transparent 70%
+    ),
+    var(--background);
 }
 
 .course-mentor-image {
   display: block;
   width: 100%;
-  max-width: 27rem;
+  max-width: 24rem;
   height: auto;
   margin-inline: auto;
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
 }
 
 .course-mentor-copy {
@@ -599,17 +764,28 @@
 
 .course-mentor-copy h2 {
   margin: 0.25rem 0;
-  color: var(--course-gold);
-  font-size: 2.2rem;
-  line-height: 1.3;
+  color: var(--course-ink);
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
 .course-mentor-copy p {
   margin: 0.85rem 0;
 }
 
-.course-mentor-label,
+.course-mentor-label {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--course-gold);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
 .course-mentor-role {
+  color: var(--course-band);
   font-weight: 700;
 }
 
@@ -618,99 +794,196 @@
   font-weight: 800;
 }
 
+.course-author-books {
+  margin-top: 3.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid color-mix(in oklab, var(--course-ink) 14%, transparent);
+}
+
+.course-author-books-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.course-author-kicker {
+  margin: 0;
+  color: var(--course-ink);
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.course-author-intro {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.course-book-review-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.course-book-review-card {
+  overflow: hidden;
+  padding: 0.35rem;
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.course-book-review-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Section 8: Guarantee Split Conversion Card ---------- */
 .course-guarantee-section {
+  padding-bottom: 4rem;
   background: var(--course-paper);
   color: var(--course-ink);
 }
 
-.course-guarantee-band {
-  padding: 1rem;
-  background: var(--course-band);
+.course-guarantee-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  padding: 2.25rem 2.5rem;
+  border: 1px solid color-mix(in oklab, var(--course-gold) 45%, var(--border));
+  border-left: 5px solid var(--course-gold);
+  border-radius: var(--radius-xl);
+  background: var(--background);
   color: var(--foreground);
-  font-size: 1.7rem;
+}
+
+.course-guarantee-copy {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.course-guarantee-band {
+  color: var(--course-gold);
+  font-size: 1.85rem;
   font-weight: 800;
-  text-align: center;
+  line-height: 1.3;
 }
 
-.course-offer {
-  padding-block: 2.6rem 3rem;
-  text-align: center;
-}
-
-.course-offer > p {
+.course-offer-line {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 700;
 }
 
-.course-offer .course-register-prompt p {
-  color: var(--course-ink);
-}
-
+/* ---------- Section 9: Sticky Left Intro + Card FAQ Accordion ---------- */
 .course-faq-section {
   background: var(--background);
 }
 
-.course-faq-content > .course-body-copy {
-  margin-bottom: 2.5rem;
+.course-faq-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: 3rem;
+}
+
+.course-faq-sidebar {
+  position: sticky;
+  top: 2.5rem;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.course-faq-sidebar .course-body-copy {
+  color: var(--muted-foreground);
 }
 
 .course-faq-list {
-  max-width: 68rem;
-  margin-inline: auto;
-  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 0.9rem;
 }
 
 .course-faq-list details {
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--course-surface);
+  transition: border-color 160ms ease;
+}
+
+.course-faq-list details[open] {
+  border-color: color-mix(in oklab, var(--course-gold) 45%, var(--border));
 }
 
 .course-faq-list summary {
   color: var(--course-gold);
   cursor: pointer;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 .course-faq-list details p {
-  margin: 0.9rem 0 0;
-  font-size: 1rem;
-  line-height: 1.8;
+  margin: 0.8rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.75;
 }
 
 .course-faq-list .course-faq-note {
   color: var(--muted-foreground);
 }
 
+/* ---------- Section 10: Two-Row Split Footer ---------- */
 .course-footer {
-  padding: 3rem 0 2rem;
+  padding: 3rem 0 2.25rem;
   background: var(--course-paper);
   color: var(--course-ink);
-  text-align: center;
+}
+
+.course-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--course-ink) 16%, transparent);
+}
+
+.course-footer-brand {
+  text-align: left;
 }
 
 .course-footer-mark {
   color: var(--course-red);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
 .course-footer-byline {
-  margin-top: 0.15rem;
-}
-
-.course-footer .course-register-prompt {
-  margin-top: 1.3rem;
-}
-
-.course-footer .course-register-prompt p {
+  margin-top: 0.2rem;
   color: var(--course-ink);
+  font-size: 0.95rem;
+}
+
+.course-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.5rem;
 }
 
 .course-copyright {
-  margin: 2rem 0 0.9rem;
+  margin: 0;
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -718,8 +991,8 @@
 .course-footer-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.65rem 1.25rem;
+  justify-content: flex-end;
+  gap: 0.65rem 1.35rem;
 }
 
 .course-footer-links a {
@@ -729,119 +1002,99 @@
   text-underline-offset: 0.2em;
 }
 
-@media (max-width: 900px) {
-  .course-hero {
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.9fr);
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1024px) {
+  .course-hero-stage,
+  .course-highlights-split,
+  .course-proof-arena,
+  .course-process-split,
+  .course-mentor-layout,
+  .course-faq-split {
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 
-  .course-hero-copy h1 {
-    font-size: 3rem;
+  .course-highlights-rail,
+  .course-faq-sidebar {
+    position: static;
   }
 
-  .course-bonus-grid {
+  .course-split-header {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .course-register-prompt--end {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .course-book-review-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 760px) {
+  .course-bonus-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-strategy-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-hero-meta-strip {
+    justify-content: flex-start;
+  }
+
+  .course-hero-meta-right,
+  .course-price-line {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
   .course-container {
     width: min(100% - 2rem, 78rem);
   }
 
   .course-hero {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding-block: 2.5rem 2rem;
+    padding-block: 2.25rem 2.75rem;
   }
 
-  .course-hero-copy {
-    padding-top: 0;
-  }
-
-  .course-hero-copy h1 {
-    font-size: 2.3rem;
-  }
-
-  .course-proof {
-    margin-top: 1rem;
-    font-size: 1rem;
-  }
-
-  .course-registration {
-    width: 100%;
-    padding: 1.3rem;
-  }
-
-  .course-registration h2 {
-    font-size: 1.9rem;
-  }
-
-  .course-divider-band,
-  .course-question-band {
-    font-size: 1.35rem;
-  }
-
-  .course-section {
-    padding-block: 3rem;
-  }
-
-  .course-section-heading {
-    margin-bottom: 1.8rem;
-    font-size: 1.8rem;
-  }
-
-  .course-bonus-grid,
+  .course-form-grid,
   .course-video-grid,
   .course-review-grid,
-  .course-strategy-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .course-bonus-item img {
-    height: 16rem;
-  }
-
-  .course-mentor-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.7rem;
-  }
-
-  .course-mentor-image {
-    max-width: 21rem;
-  }
-
   .course-book-review-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .course-mentor-copy h2 {
-    font-size: 1.8rem;
+  .course-bonus-item {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
   }
 
-  .course-author-kicker,
-  .course-guarantee-band {
-    font-size: 1.4rem;
+  .course-bonus-item img {
+    height: 14rem;
   }
 
-  .course-body-copy {
-    font-size: 1rem;
-    text-align: left;
-  }
-}
-
-@media (max-width: 380px) {
-  .course-container {
-    width: min(100% - 1.25rem, 78rem);
+  .course-section {
+    padding-block: 3.25rem;
   }
 
-  .course-hero-copy h1 {
-    font-size: 2rem;
+  .course-guarantee-card {
+    padding: 1.65rem 1.35rem;
   }
 
-  .course-countdown-value {
-    font-size: 2.7rem !important;
+  .course-footer-top,
+  .course-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .course-footer-links {
+    justify-content: flex-start;
   }
 }
 
