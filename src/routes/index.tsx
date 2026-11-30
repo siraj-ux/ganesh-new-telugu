@@ -2,40 +2,40 @@ import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
-import lessonHighlights from "@/assets/lesson-highlights.jpg.asset.json";
-import propertyBonus from "@/assets/bonus-property-renting.jpg.asset.json";
-import cibilBonus from "@/assets/bonus-cibil-score.jpg.asset.json";
-import statementBonus from "@/assets/bonus-financial-statement.jpg.asset.json";
-import worksheetsBonus from "@/assets/bonus-worksheets-mindmaps.jpg.asset.json";
-import attendeeReview1 from "@/assets/attendee-review-01.png.asset.json";
-import attendeeReview2 from "@/assets/attendee-review-02.png.asset.json";
-import attendeeReview3 from "@/assets/attendee-review-03.png.asset.json";
-import attendeeReview4 from "@/assets/attendee-review-04.png.asset.json";
-import workshopSteps from "@/assets/ffc-three-steps.jpg.asset.json";
-import strategy1 from "@/assets/investment-strategy-01.png.asset.json";
-import strategy2 from "@/assets/investment-strategy-02.png.asset.json";
-import strategy3 from "@/assets/investment-strategy-03.png.asset.json";
-import bookReview1 from "@/assets/book-review-01.png.asset.json";
-import bookReview2 from "@/assets/book-review-02.png.asset.json";
-import bookReview3 from "@/assets/book-review-03.png.asset.json";
-import bookReview4 from "@/assets/book-review-04.png.asset.json";
-import mentorPortrait from "@/assets/ganesh-komma-portrait.png.asset.json";
+import lessonHighlights from "@/assets/lesson-highlights.jpg";
+import propertyBonus from "@/assets/bonus-property-renting.jpg";
+import cibilBonus from "@/assets/bonus-cibil-score.jpg";
+import statementBonus from "@/assets/bonus-financial-statement.jpg";
+import worksheetsBonus from "@/assets/bonus-worksheets-mindmaps.jpg";
+import attendeeReview1 from "@/assets/attendee-review-01.png";
+import attendeeReview2 from "@/assets/attendee-review-02.png";
+import attendeeReview3 from "@/assets/attendee-review-03.png";
+import attendeeReview4 from "@/assets/attendee-review-04.png";
+import workshopSteps from "@/assets/ffc-three-steps.jpg";
+import strategy1 from "@/assets/investment-strategy-01.png";
+import strategy2 from "@/assets/investment-strategy-02.png";
+import strategy3 from "@/assets/investment-strategy-03.png";
+import bookReview1 from "@/assets/book-review-01.png";
+import bookReview2 from "@/assets/book-review-02.png";
+import bookReview3 from "@/assets/book-review-03.png";
+import bookReview4 from "@/assets/book-review-04.png";
+import mentorPortrait from "@/assets/ganesh-komma-portrait.png";
 
 const bonusCards = [
   {
-    image: propertyBonus.url,
+    image: propertyBonus,
     text: "Secrets of Buying Property vs Renting A Property: Worth: ₹2499/- Free",
   },
   {
-    image: cibilBonus.url,
+    image: cibilBonus,
     text: "Myths & Facts Revealed About CIBIL Score: Worth: ₹2499/- Free",
   },
   {
-    image: statementBonus.url,
+    image: statementBonus,
     text: "Blueprint of Your Financial Statement Worth: ₹2499/- Free",
   },
   {
-    image: worksheetsBonus.url,
+    image: worksheetsBonus,
     text: "Practice Worksheets along with Exclusive Mindmaps: Worth: ₹2502/- Free",
   },
 ];
@@ -47,15 +47,10 @@ const attendeeVideos = [
   "8Z1fY36IkAg",
 ];
 
-const attendeeReviews = [
-  attendeeReview1.url,
-  attendeeReview2.url,
-  attendeeReview3.url,
-  attendeeReview4.url,
-];
+const attendeeReviews = [attendeeReview1, attendeeReview2, attendeeReview3, attendeeReview4];
 
-const strategyImages = [strategy1.url, strategy2.url, strategy3.url];
-const bookReviews = [bookReview1.url, bookReview2.url, bookReview3.url, bookReview4.url];
+const strategyImages = [strategy1, strategy2, strategy3];
+const bookReviews = [bookReview1, bookReview2, bookReview3, bookReview4];
 
 const freeBonusMessage = "రూ. 9999/- విలువైన ఉచిత బోనస్‌లను అన్‌లాక్ చేయడానికి ఇప్పుడే నమోదు చేసుకోండి";
 
@@ -165,7 +160,7 @@ function Index() {
 
       <section className="course-section course-light-section">
         <div className="course-container course-highlights">
-          <img className="course-highlights-image" src={lessonHighlights.url} alt="" />
+          <img className="course-highlights-image" src={lessonHighlights} alt="" />
           <RegisterPrompt message={freeBonusMessage} />
         </div>
       </section>
@@ -226,7 +221,7 @@ function Index() {
             ఫైనాన్షియల్ ఫ్రీడమ్ ఛాలెంజ్ వర్క్‌షాప్ కోసం రిజిస్టర్ నౌ బటన్ &amp; రిజిస్టర్ ఇప్పుడేపై
             క్లిక్ చేయండి. FFC గ్రూప్‌లో చేరండి
           </p>
-          <img className="course-steps-image" src={workshopSteps.url} alt="" loading="lazy" />
+          <img className="course-steps-image" src={workshopSteps} alt="" loading="lazy" />
           <RegisterPrompt />
         </div>
       </section>
@@ -259,7 +254,7 @@ function Index() {
             ))}
           </div>
           <div className="course-mentor-layout">
-            <img className="course-mentor-image" src={mentorPortrait.url} alt="" loading="lazy" />
+            <img className="course-mentor-image" src={mentorPortrait} alt="" loading="lazy" />
             <div className="course-mentor-copy">
               <p className="course-mentor-label">Meet your Mentor</p>
               <h2>GANESH KOMMA</h2>
