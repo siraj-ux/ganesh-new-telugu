@@ -402,7 +402,7 @@ function Index() {
             <RegisterPrompt align="end" />
           </div>
           <div className="course-footer-bottom">
-            <p className="course-copyright">© GKCS 2025. All Rights Reserved.</p>
+            <p className="course-copyright">© GKCS 2026. All Rights Reserved.</p>
             <nav className="course-footer-links">
               <a href="https://courses.ganeshkomma.com/privacy-policy/">Privacy Policy</a>
               <a href="https://courses.ganeshkomma.com/refund-policy/">Refund Policy</a>
