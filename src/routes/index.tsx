@@ -118,6 +118,8 @@ export const Route = createFileRoute("/")({
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://i.ytimg.com" },
+      { rel: "preconnect", href: "https://www.youtube-nocookie.com" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Roboto:wght@400;500;600;700;800&display=swap",
@@ -158,8 +160,8 @@ function Index() {
         <div className="course-container course-hero">
           <header className="course-hero-header">
             <p className="course-audience-alert">
-              🔺 ఉద్యోగులు, రిటైర్డ్ ఉద్యోగులు, వ్యాపారవేత్తలు మరియు స్టాక్ మార్కెట్‌పై ఆసక్తి ఉన్న వారికి ప్రత్యేక
-              అవకాశం! <span>(విద్యార్థులకు కాదు)</span>
+              🔺 Attention: Working Professionals, Retirees, Business Owners and Stock Market
+              Enthusiasts! <span>(Not for Students)</span>
             </p>
             <h1>
               స్టాక్స్ కొనడం మాత్రమే కాదు...{" "}
@@ -168,19 +170,18 @@ function Index() {
               </span>
             </h1>
             <p className="course-hero-subtitle">
-              మంచి కంపెనీలను గుర్తించడం, స్టాక్స్‌ను విశ్లేషించడం మరియు అవగాహనతో పెట్టుబడి నిర్ణయాలు తీసుకోవడం
-              నేర్చుకోండి.
+              Learn how to identify strong businesses, evaluate stocks and make more informed
+              investment decisions.
             </p>
           </header>
 
           <div className="course-hero-stage">
             <div className="course-hero-media">
               <div className="course-video course-hero-video">
-                <iframe
-                  src="https://www.youtube.com/embed/ew7WqEDmF7E?enablejsapi=1"
-                  title="YouTube video player"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
+                <YouTubeEmbed
+                  videoId="ew7WqEDmF7E"
+                  title="Stock Market Masterclass introduction video"
+                  priority
                 />
               </div>
               <div className="course-hero-meta-strip">
@@ -322,14 +323,11 @@ function Index() {
           </div>
           <div className="course-proof-arena">
             <div className="course-video-grid">
-              {attendeeVideos.map((videoId) => (
+              {attendeeVideos.map((videoId, index) => (
                 <div className="course-video course-review-video" key={videoId}>
-                  <iframe
-                    src={`https://www.youtube.com/embed/${videoId}?enablejsapi=1`}
-                    title="YouTube video player"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
+                  <YouTubeEmbed
+                    videoId={videoId}
+                    title={`Webinar attendee review video ${index + 1}`}
                   />
                 </div>
               ))}
@@ -550,6 +548,63 @@ function Index() {
         </div>
       </footer>
     </main>
+  );
+}
+
+function YouTubeEmbed({
+  videoId,
+  title,
+  priority = false,
+}: {
+  videoId: string;
+  title: string;
+  priority?: boolean;
+}) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [thumbVariant, setThumbVariant] = useState<"maxresdefault" | "hqdefault">(
+    priority ? "maxresdefault" : "hqdefault",
+  );
+
+  if (isPlaying) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className="course-video-facade"
+      aria-label={`Play ${title}`}
+      onClick={() => setIsPlaying(true)}
+    >
+      <img
+        src={`https://i.ytimg.com/vi/${videoId}/${thumbVariant}.jpg`}
+        alt={title}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        fetchPriority={priority ? "high" : "auto"}
+        onError={() => {
+          if (thumbVariant !== "hqdefault") {
+            setThumbVariant("hqdefault");
+          }
+        }}
+      />
+      <span className="course-video-play" aria-hidden="true">
+        <svg viewBox="0 0 68 48" width="68" height="48">
+          <path
+            className="course-video-play-bg"
+            d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+          />
+          <path className="course-video-play-icon" d="M45 24 27 14v20" />
+        </svg>
+      </span>
+    </button>
   );
 }
 
