@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Route as EnglishRoute } from "@/routes/english";
+import { Route as IndexRoute } from "@/routes/index";
 
 type ObserverCallback = (entries: IntersectionObserverEntry[]) => void;
 
@@ -137,5 +138,48 @@ describe("YouTube video controls", () => {
       JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
       "*",
     );
+  });
+
+  it.each([
+    ["telugu (/)", IndexRoute],
+    ["english (/english)", EnglishRoute],
+  ])("places CTA in hero and runs 5-minute countdown + CTA in bottom sticky banner on %s", (_label, route) => {
+    const Component = route.options.component;
+    if (!Component) {
+      throw new Error("Route component missing");
+    }
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<Component />);
+
+      const heroSection = container.querySelector(".course-hero-section");
+      expect(heroSection?.querySelector(".course-countdown")).toBeNull();
+
+      const heroMetaCta = heroSection?.querySelector<HTMLAnchorElement>(".course-hero-meta-cta");
+      expect(heroMetaCta).not.toBeNull();
+      expect(heroMetaCta?.getAttribute("href")).toBe("#hero-3");
+
+      const bottomSticky = container.querySelector(".course-bottom-sticky");
+      expect(bottomSticky).not.toBeNull();
+
+      const countdownValue = bottomSticky?.querySelector(".course-countdown-value");
+      expect(countdownValue?.textContent?.trim()).toBe("00 : 05 : 00");
+
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      expect(countdownValue?.textContent?.trim()).toBe("00 : 04 : 59");
+
+      act(() => {
+        vi.advanceTimersByTime(299 * 1000);
+      });
+      expect(countdownValue?.textContent?.trim()).toBe("00 : 00 : 00");
+
+      const bottomCta = bottomSticky?.querySelector<HTMLAnchorElement>(".course-bottom-sticky-cta");
+      expect(bottomCta).not.toBeNull();
+      expect(bottomCta?.getAttribute("href")).toBe("#hero-3");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

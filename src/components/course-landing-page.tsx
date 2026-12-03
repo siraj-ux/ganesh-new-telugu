@@ -16,7 +16,7 @@ import bookReview3 from "@/assets/book-review-03.png";
 import bookReview4 from "@/assets/book-review-04.png";
 import mentorPortrait from "@/assets/ganesh-komma-portrait.png";
 
-const REGISTRATION_DEADLINE_MS = new Date("2026-12-03T19:00:00+05:30").getTime();
+const COUNTDOWN_DURATION_SECONDS = 5 * 60;
 
 const attendeeVideos = [
   "lvwj4uiTD1E",
@@ -251,13 +251,9 @@ export function createCourseHead({
   };
 }
 
-function getRemainingSeconds() {
-  return Math.max(0, Math.floor((REGISTRATION_DEADLINE_MS - Date.now()) / 1000));
-}
-
 /** Shared course landing page layout parameterized by localized content copy. */
 export function CourseLandingPage({ content }: { content: CourseLandingContent }) {
-  const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
+  const [secondsLeft, setSecondsLeft] = useState(COUNTDOWN_DURATION_SECONDS);
   const heroSectionRef = useRef<HTMLElement | null>(null);
   const testimonialSectionRef = useRef<HTMLElement | null>(null);
   const videoPausersRef = useRef<Map<string, () => void>>(new Map());
@@ -293,18 +289,21 @@ export function CourseLandingPage({ content }: { content: CourseLandingContent }
   usePauseOnScrollOut(testimonialSectionRef, pauseTestimonialVideos);
 
   useEffect(() => {
-    setSecondsLeft(getRemainingSeconds());
+    const deadlineMs = Date.now() + COUNTDOWN_DURATION_SECONDS * 1000;
     const timer = window.setInterval(() => {
-      setSecondsLeft(getRemainingSeconds());
+      const remaining = Math.max(0, Math.round((deadlineMs - Date.now()) / 1000));
+      setSecondsLeft(remaining);
+      if (remaining <= 0) {
+        window.clearInterval(timer);
+      }
     }, 1000);
 
     return () => window.clearInterval(timer);
   }, []);
 
-  const totalSeconds = secondsLeft ?? 0;
-  const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
-  const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
-  const seconds = String(totalSeconds % 60).padStart(2, "0");
+  const hours = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
+  const minutes = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, "0");
+  const seconds = String(secondsLeft % 60).padStart(2, "0");
 
   return (
     <main className="course-page">
@@ -341,16 +340,13 @@ export function CourseLandingPage({ content }: { content: CourseLandingContent }
                 />
               </div>
               <div className="course-hero-meta-strip">
-                <div className="course-countdown">
-                  <p>{content.hero.countdownLabel}</p>
-                  <p aria-live="off" className="course-countdown-value">
-                    {hours} : {minutes} : {seconds}
-                  </p>
-                </div>
                 <div className="course-hero-meta-right">
                   <p className="course-date">{content.hero.scheduleLine}</p>
                   <p className="course-meta-format">{content.hero.formatLine}</p>
                 </div>
+                <Button asChild className="course-action course-hero-meta-cta" size="lg">
+                  <a href="#hero-3">{content.highlights.ctaLabel}</a>
+                </Button>
               </div>
             </div>
 
@@ -623,6 +619,20 @@ export function CourseLandingPage({ content }: { content: CourseLandingContent }
           </div>
         </div>
       </footer>
+
+      <aside className="course-bottom-sticky" aria-label={content.hero.countdownLabel}>
+        <div className="course-container course-bottom-sticky-inner">
+          <div className="course-countdown">
+            <p>{content.hero.countdownLabel}</p>
+            <p aria-live="off" className="course-countdown-value">
+              {hours} : {minutes} : {seconds}
+            </p>
+          </div>
+          <Button asChild className="course-action course-bottom-sticky-cta" size="lg">
+            <a href="#hero-3">{content.highlights.ctaLabel}</a>
+          </Button>
+        </div>
+      </aside>
     </main>
   );
 }
