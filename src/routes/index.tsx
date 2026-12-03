@@ -63,19 +63,19 @@ const festiveFreebies = [
 const workshopProcessSteps = [
   {
     step: "STEP 01",
-    text: "ఉచిత లైవ్ మాస్టర్‌క్లాస్ కోసం నమోదు చేసుకోండి.",
+    text: "Register for the free live masterclass.",
   },
   {
     step: "STEP 02",
-    text: "మాస్టర్‌క్లాస్ అప్‌డేట్స్ మరియు ఫెస్టివ్ గిఫ్ట్స్ పొందడానికి మా WhatsApp గ్రూప్‌లో చేరండి.",
+    text: "Join our WhatsApp group for session updates and access to your festive freebies.",
   },
   {
     step: "STEP 03",
-    text: "గణేష్ కొమ్మాతో లైవ్ మాస్టర్‌క్లాస్‌లో పాల్గొని స్టాక్ మార్కెట్ మరియు ఫైనాన్షియల్ కాన్సెప్ట్‌లను నేర్చుకోండి.",
+    text: "Attend the live masterclass with Ganesh Komma.",
   },
   {
     step: "STEP 04",
-    text: "మీకు అందించిన ప్రత్యేక లెర్నింగ్ రిసోర్సెస్‌తో మీ ఫైనాన్షియల్ లెర్నింగ్‌ను కొనసాగించండి.",
+    text: "Continue your financial learning journey using the educational resources provided.",
   },
 ];
 
@@ -91,7 +91,7 @@ const attendeeReviews = [attendeeReview1, attendeeReview2, attendeeReview3, atte
 const strategyImages = [strategy1, strategy2, strategy3];
 const bookReviews = [bookReview1, bookReview2, bookReview3, bookReview4];
 
-const freebiesBundleNote = "ఒక్క రిజిస్ట్రేషన్. ఒక లైవ్ మాస్టర్‌క్లాస్. 5 ప్రత్యేక గిఫ్ట్స్. అన్నీ పూర్తిగా ఉచితం!";
+const freebiesBundleNote = "One Registration. One Live Masterclass. Five Exciting Freebies. All for FREE!";
 
 function getRemainingSeconds() {
   return Math.max(0, Math.floor((REGISTRATION_DEADLINE_MS - Date.now()) / 1000));
@@ -147,27 +147,29 @@ function Index() {
   return (
     <main className="course-page">
       <section className="course-hero-section">
+        <div className="course-top-banner">
+          <div className="course-container course-top-banner-inner">
+            <span className="course-hero-badge">December Special Offer 🎁</span>
+            <span className="course-hero-subbadge">
+              Free Live Stock Market Masterclass + 5 Special Festive Gifts
+            </span>
+          </div>
+        </div>
         <div className="course-container course-hero">
           <header className="course-hero-header">
-            <div className="course-hero-eyebrow-row">
-              <span className="course-hero-badge">డిసెంబర్ స్పెషల్ ఆఫర్ 🎁</span>
-              <span className="course-hero-subbadge">
-                ఉచిత లైవ్ స్టాక్ మార్కెట్ మాస్టర్‌క్లాస్ + 5 ప్రత్యేక ఫెస్టివ్ గిఫ్ట్స్
-              </span>
-            </div>
             <p className="course-audience-alert">
               🔺 ఉద్యోగులు, రిటైర్డ్ ఉద్యోగులు, వ్యాపారవేత్తలు మరియు స్టాక్ మార్కెట్‌పై ఆసక్తి ఉన్న వారికి ప్రత్యేక
               అవకాశం! <span>(విద్యార్థులకు కాదు)</span>
             </p>
             <h1>
-              స్టాక్స్ కొనడం మాత్రమే కాదు... ఏ స్టాక్స్‌లో ఎందుకు పెట్టుబడి పెట్టాలో తెలుసుకోండి!
+              స్టాక్స్ కొనడం మాత్రమే కాదు...{" "}
+              <span className="course-hero-highlight">
+                ఏ స్టాక్స్‌లో ఎందుకు పెట్టుబడి పెట్టాలో తెలుసుకోండి!
+              </span>
             </h1>
             <p className="course-hero-subtitle">
               మంచి కంపెనీలను గుర్తించడం, స్టాక్స్‌ను విశ్లేషించడం మరియు అవగాహనతో పెట్టుబడి నిర్ణయాలు తీసుకోవడం
               నేర్చుకోండి.
-            </p>
-            <p className="course-proof">
-              ఇప్పటికే 88,400+ మంది మా ఫైనాన్షియల్ లెర్నింగ్ కమ్యూనిటీలో భాగమయ్యారు.
             </p>
           </header>
 
@@ -200,14 +202,14 @@ function Index() {
             <aside className="course-registration" id="hero-3">
               <div className="course-registration-header">
                 <p className="course-registration-intro">
-                  కొన్ని గంటలు మాత్రమే ఉచిత రిజిస్ట్రేషన్లు అందుబాటులో ఉంటాయి!
+                  I&apos;m Opening Free Registrations for a Few Hours Only!
                 </p>
-                <h2>ఇప్పుడే ఉచితంగా నమోదు చేసుకోండి</h2>
+                <h2>Register Now</h2>
                 <p className="course-registration-scarcity">
-                  ప్రతి బ్యాచ్‌కు కేవలం 50 మందికి మాత్రమే అవకాశం. ముందుగా నమోదు చేసుకున్న వారికి ప్రాధాన్యం
-                  ఇవ్వబడుతుంది.
+                  To keep the learning experience focused, each batch is limited to 50 participants.
+                  Registrations are strictly on a first-come, first-served basis.
                 </p>
-                <p className="course-registration-fee">రిజిస్ట్రేషన్ ఫీజు: పూర్తిగా ఉచితం</p>
+                <p className="course-registration-fee">Registration Fee: FREE</p>
               </div>
               <form action="https://courses.ganeshkomma.com/teluguffcty/" method="get">
                 <div className="course-form-grid">
@@ -234,12 +236,12 @@ function Index() {
                   </label>
                 </div>
                 <Button className="course-action course-form-submit" size="lg" type="submit">
-                  ఇప్పుడే ఉచితంగా నమోదు చేసుకోండి
+                  SIGN UP FOR FREE NOW
                 </Button>
               </form>
               <p className="course-whatsapp-note">
-                🎁 మా WhatsApp గ్రూప్‌లో చేరి 5 ప్రత్యేక ఫెస్టివ్ గిఫ్ట్స్ మరియు మాస్టర్‌క్లాస్ అప్‌డేట్స్
-                పొందండి.
+                🎁 Join our WhatsApp group to claim your 5 festive freebies and receive masterclass
+                updates.
               </p>
             </aside>
           </div>
@@ -249,13 +251,15 @@ function Index() {
       <section className="course-section course-light-section course-highlights-section">
         <div className="course-container course-highlights-split">
           <div className="course-highlights-rail">
-            <h2 className="course-rail-heading">ఈ మాస్టర్‌క్లాస్‌లో మీరు ఏమి నేర్చుకుంటారు?</h2>
+            <h2 className="course-rail-heading">
+              Here&apos;s What You&apos;ll Learn in This Masterclass
+            </h2>
             <ul className="course-learn-list">
               {learningPoints.map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
-            <RegisterPrompt label="ఇప్పుడే ఉచితంగా నమోదు చేసుకోండి" align="start" />
+            <RegisterPrompt label="REGISTER NOW FOR FREE" align="start" />
           </div>
           <div className="course-highlights-frame">
             <img className="course-highlights-image" src={lessonHighlights} alt="" />
@@ -268,18 +272,19 @@ function Index() {
           <div className="course-split-header">
             <div className="course-header-stack">
               <h2 className="course-section-heading course-accent-heading">
-                డిసెంబర్‌లో గిఫ్ట్స్ లేకపోతే ఎలా? 🎁
+                What&apos;s December Without a Little Giveaway? 🎁
               </h2>
               <p className="course-section-subheading">
-                ఈ మాస్టర్‌క్లాస్‌లో పాల్గొనే వారి కోసం 5 ప్రత్యేక ఫెస్టివ్ గిఫ్ట్స్!
+                5 Festive Freebies. Just for Our Masterclass Participants!
               </p>
               <p className="course-section-lead">
-                ఈ డిసెంబర్ మాస్టర్‌క్లాస్‌ను మరింత ప్రత్యేకంగా చేయడానికి, లైవ్ సెషన్‌తో పాటు మీ ఫైనాన్షియల్
-                లెర్నింగ్‌ను కొనసాగించడానికి ఉపయోగపడే 5 ప్రత్యేక గిఫ్ట్స్‌ను అందిస్తున్నాను.
+                I&apos;m making this December masterclass a little more special. Along with your live
+                learning experience, I&apos;m giving away five educational resources to help you
+                continue learning beyond the session.
               </p>
             </div>
             <RegisterPrompt
-              label="ఇప్పుడే నమోదు చేసుకుని మీ ఫెస్టివ్ గిఫ్ట్స్ పొందండి"
+              label="REGISTER NOW & CLAIM YOUR FREEBIES"
               message={freebiesBundleNote}
               align="end"
             />
@@ -310,7 +315,7 @@ function Index() {
               </p>
             </div>
             <RegisterPrompt
-              label="ఇప్పుడే ఉచితంగా నమోదు చేసుకోండి"
+              label="REGISTER NOW FOR FREE"
               message="ప్రతి బ్యాచ్‌కు కేవలం 50 మంది మాత్రమే. ముందుగా నమోదు చేసుకున్న వారికి ప్రాధాన్యం."
               align="end"
             />
@@ -344,7 +349,7 @@ function Index() {
         <div className="course-container course-process-split">
           <div className="course-process-copy">
             <h2 className="course-section-heading course-accent-heading">
-              FFC మాస్టర్‌క్లాస్ ఎలా పనిచేస్తుంది?
+              How Does the FFC Masterclass Work?
             </h2>
             <ol className="course-process-steps">
               {workshopProcessSteps.map((item) => (
@@ -354,7 +359,7 @@ function Index() {
                 </li>
               ))}
             </ol>
-            <RegisterPrompt label="ఇప్పుడే ఉచితంగా నమోదు చేసుకోండి" align="start" />
+            <RegisterPrompt label="REGISTER NOW FOR FREE" align="start" />
           </div>
           <div className="course-steps-frame">
             <img className="course-steps-image" src={workshopSteps} alt="" loading="lazy" />
@@ -366,9 +371,9 @@ function Index() {
         <div className="course-container">
           <div className="course-split-header course-split-header-light">
             <h2 className="course-section-heading">
-              ఈ FFC వర్క్‌షాప్ మీకు ఎలా సహాయపడుతుంది?
+              How can this FFC workshop help you?
             </h2>
-            <RegisterPrompt label="ఇప్పుడే ఉచితంగా నమోదు చేసుకోండి" align="end" />
+            <RegisterPrompt label="REGISTER NOW FOR FREE" align="end" />
           </div>
           <div className="course-strategy-tray">
             <div className="course-strategy-grid">
@@ -388,29 +393,30 @@ function Index() {
         <div className="course-container">
           <div className="course-mentor-layout">
             <div className="course-mentor-copy">
-              <p className="course-mentor-label">మీ మెంటర్‌ను పరిచయం చేసుకోండి</p>
+              <p className="course-mentor-label">Meet Your Mentor</p>
               <h2>GANESH KOMMA</h2>
               <p className="course-mentor-role">
                 Finance &amp; Stock Investment Coach | Amazon Bestselling Author
               </p>
               <p>
-                ఫైనాన్స్ మరియు ఇన్వెస్ట్‌మెంట్ బ్యాంకింగ్ రంగంలో 15 సంవత్సరాలకు పైగా అనుభవంతో, ఇప్పటివరకు 1.2
-                లక్షలకు పైగా మందికి స్టాక్ మార్కెట్, రిటైర్మెంట్ ప్లానింగ్ మరియు దీర్ఘకాలిక పెట్టుబడి వ్యూహాలను అర్థం
-                చేసుకోవడంలో సహాయం చేశాను.
+                With over 15 years of experience in finance and investment banking, I&apos;ve helped
+                more than 1.2 lakh individuals understand stock investing, financial planning and
+                long-term investment strategies.
               </p>
               <p>
-                ఫైనాన్షియల్ ప్లానింగ్ మరియు వెల్త్ క్రియేషన్‌పై Amazonలో #1 బెస్ట్‌సెల్లర్స్‌గా నిలిచిన రెండు
-                పుస్తకాలను రచించాను.
+                I&apos;m the author of two Amazon #1 bestselling books on financial planning and
+                wealth creation.
               </p>
               <p>
-                ప్రాక్టికల్ ఫ్రేమ్‌వర్క్స్ మరియు సరళమైన లెర్నింగ్ విధానాల ద్వారా 10,00,000 మంది ఉద్యోగులకు డబ్బు
-                నిర్వహణ, పెట్టుబడులు మరియు ఫైనాన్షియల్ ప్లానింగ్‌పై అవగాహన కల్పించడమే నా లక్ష్యం.
+                My mission is to help 10,00,000 working professionals develop a better understanding
+                of money, investing and financial planning through practical frameworks and
+                structured learning.
               </p>
-              <p>మంచి ఆర్థిక నిర్ణయాలకు అదృష్టం కంటే సరైన అవగాహన ముఖ్యం అని నేను నమ్ముతాను.</p>
-              <p>స్టాక్ మార్కెట్‌ను సులభంగా అర్థం చేసుకునే ప్రయాణాన్ని కలిసి ప్రారంభిద్దాం.</p>
-              <p className="course-mentor-signoff">
-                నేర్చుకోండి. విశ్లేషించండి. అవగాహనతో నిర్ణయాలు తీసుకోండి.
+              <p>
+                I believe informed financial decisions begin with the right knowledge, not luck.
               </p>
+              <p>Let&apos;s make understanding the stock market simpler.</p>
+              <p className="course-mentor-signoff">Learn. Analyse. Make Informed Decisions.</p>
             </div>
             <div className="course-mentor-pedestal">
               <img className="course-mentor-image" src={mentorPortrait} alt="" loading="lazy" />
@@ -421,7 +427,7 @@ function Index() {
             <div className="course-author-books-header">
               <h2 className="course-author-kicker">#No 1 Amazon Best Selling Author</h2>
               <p className="course-author-intro">
-                నా నుండి విలువ పొందడానికి మీకు ఎలాంటి సమస్య ఉండదని నేను ఖచ్చితంగా అనుకుంటున్నాను
+                I&apos;m sure you&apos;ll have no problem getting value from me.
               </p>
             </div>
             <div className="course-book-review-grid">
@@ -443,18 +449,19 @@ function Index() {
                 Live Learning. Practical Frameworks. Real-World Financial Concepts.
               </p>
               <div className="course-guarantee-band">
-                ఈరోజు మాస్టర్‌క్లాస్ కోసం ఉచిత రిజిస్ట్రేషన్లు కొన్ని గంటలు మాత్రమే!
+                Free Registrations Are Open for a Few Hours Only!
               </div>
               <p className="course-offer-line">
-                ప్రతి బ్యాచ్‌కు కేవలం 50 మందికి మాత్రమే అవకాశం కల్పిస్తున్నాము. బ్యాచ్ పూర్తయిన వెంటనే లేదా
-                రిజిస్ట్రేషన్ సమయం ముగిసిన వెంటనే రిజిస్ట్రేషన్లు నిలిపివేయబడతాయి.
+                I&apos;m keeping registrations open for a limited period for today&apos;s live
+                masterclass. With only 50 participants per batch, registrations will close once the
+                batch is full or the registration window ends.
               </p>
               <p className="course-offer-meta">
-                లైవ్ తెలుగు స్టాక్ మార్కెట్ మాస్టర్‌క్లాస్ · రిజిస్ట్రేషన్: పూర్తిగా ఉచితం · 🎁 5 ప్రత్యేక ఫెస్టివ్
-                గిఫ్ట్స్ · డిసెంబర్ 3 | గురువారం | సాయంత్రం 7:00 గంటలకు
+                Live Telugu Stock Market Masterclass · Registration: FREE · 🎁 Includes 5 Festive
+                Freebies · 3rd December | Thursday | 7:00 PM IST
               </p>
             </div>
-            <RegisterPrompt label="ఇప్పుడే మీ ఉచిత సీటును రిజర్వ్ చేసుకోండి" align="end" />
+            <RegisterPrompt label="RESERVE YOUR FREE SEAT NOW" align="end" />
           </div>
         </div>
       </section>
@@ -463,52 +470,57 @@ function Index() {
         <div className="course-container course-faq-split">
           <div className="course-faq-sidebar">
             <h2 className="course-section-heading course-accent-heading">
-              ప్రశ్నలు ఉన్నాయా? మా వద్ద సమాధానాలు ఉన్నాయి!
+              Have Questions? We Have Answers.
             </h2>
             <p className="course-body-copy">
-              మరిన్ని ప్రశ్నల కోసం మా సపోర్ట్ టీమ్‌ను సంప్రదించండి. connect@ganeshkomma.com
+              For additional questions, contact our support team at connect@ganeshkomma.com.
             </p>
-            <RegisterPrompt label="ఇప్పుడే ఉచితంగా నమోదు చేసుకోండి" align="start" />
+            <RegisterPrompt label="REGISTER NOW FOR FREE" align="start" />
           </div>
           <div className="course-faq-list">
             <details open>
-              <summary>మాస్టర్‌క్లాస్ ఎప్పుడు ప్రారంభమవుతుంది?</summary>
-              <p>డిసెంబర్ 3, గురువారం సాయంత్రం 7:00 గంటలకు లైవ్ మాస్టర్‌క్లాస్ ప్రారంభమవుతుంది.</p>
+              <summary>When does the masterclass begin?</summary>
+              <p>The masterclass begins on 3rd December, Thursday, at 7:00 PM IST.</p>
             </details>
             <details open>
-              <summary>ఇది లైవ్ వర్క్‌షాప్ లేదా ముందే రికార్డ్ చేసిన వర్క్‌షాప్?</summary>
-              <p>ఇది పూర్తిగా లైవ్ ఆన్‌లైన్ వర్క్‌షాప్.</p>
+              <summary>Is this a live workshop or a pre-recorded workshop?</summary>
+              <p>This is a live online workshop.</p>
             </details>
             <details open>
-              <summary>ఈ వర్క్‌షాప్ ప్రారంభకులకు ఉపయోగపడుతుందా?</summary>
+              <summary>Is this workshop suitable for beginners?</summary>
               <p>
-                అవును! స్టాక్ మార్కెట్ గురించి తెలుసుకోవాలనుకునే ప్రారంభకులకు, అలాగే ఇప్పటికే ఫైనాన్స్ మరియు
-                ఇన్వెస్ట్‌మెంట్స్‌పై ఆసక్తి ఉన్నవారికి ఈ వర్క్‌షాప్ రూపొందించబడింది.
+                Absolutely! This workshop is designed for beginners as well as individuals who already
+                have an interest in finance and stock market investing.
               </p>
-              <p className="course-faq-note">మీకు ఫైనాన్స్ గురించి ముందస్తు పరిజ్ఞానం అవసరం లేదు.</p>
-            </details>
-            <details open>
-              <summary>నాకు పూర్తి సమయం ఉద్యోగం ఉంది. రికార్డింగ్స్ అందుబాటులో ఉంటాయా?</summary>
-              <p>ఉద్యోగుల బిజీ జీవితాన్ని దృష్టిలో ఉంచుకుని ఈ మాస్టర్‌క్లాస్‌ను ప్రత్యేకంగా రూపొందించాను.</p>
               <p className="course-faq-note">
-                పని గంటలు ముగిసిన తర్వాత మాస్టర్‌క్లాస్ ప్రారంభమవుతుంది. అయితే, లైవ్ సెషన్ రికార్డింగ్స్
-                అందుబాటులో ఉండవు.
+                You don&apos;t need prior financial knowledge to attend.
               </p>
             </details>
             <details open>
-              <summary>వీడియోలకు జీవితకాల యాక్సెస్ ఉంటుందా?</summary>
-              <p>లేదు. ఇది లైవ్ వర్క్‌షాప్ మాత్రమే. రికార్డ్ చేసిన ఆన్‌లైన్ కోర్సు కాదు.</p>
+              <summary>I have a full-time job. Will recordings be available?</summary>
+              <p>This masterclass has been designed with busy working professionals in mind.</p>
+              <p className="course-faq-note">
+                The session is scheduled after regular working hours. Please note that recordings of
+                the live session will not be available.
+              </p>
             </details>
             <details open>
-              <summary>5 ఫెస్టివ్ గిఫ్ట్స్‌ను ఎలా పొందాలి?</summary>
+              <summary>Will I get lifetime access to the videos?</summary>
               <p>
-                మాస్టర్‌క్లాస్ కోసం నమోదు చేసుకుని మా WhatsApp గ్రూప్‌లో చేరండి. మీ గిఫ్ట్స్‌ను పొందడానికి
-                అవసరమైన వివరాలు గ్రూప్‌లో అందించబడతాయి.
+                This is a live workshop, not a recorded online course. Lifetime access to session
+                videos is not included.
               </p>
             </details>
             <details open>
-              <summary>రిజిస్ట్రేషన్ నిజంగానే ఉచితమా?</summary>
-              <p>అవును! ఈ లైవ్ మాస్టర్‌క్లాస్‌కు నమోదు చేసుకోవడానికి ఎటువంటి రిజిస్ట్రేషన్ ఫీజు లేదు.</p>
+              <summary>How do I receive my five festive freebies?</summary>
+              <p>
+                Register for the masterclass and join our WhatsApp group to receive instructions for
+                accessing your complimentary learning resources.
+              </p>
+            </details>
+            <details open>
+              <summary>Is registration really free?</summary>
+              <p>Yes. Registration for this live masterclass is completely free.</p>
             </details>
           </div>
         </div>
@@ -525,7 +537,7 @@ function Index() {
                 మార్కెట్ రిస్క్‌కు లోబడి ఉంటాయి. పెట్టుబడులపై రాబడికి ఎటువంటి హామీ లేదు.
               </p>
             </div>
-            <RegisterPrompt label="ఇప్పుడే ఉచితంగా నమోదు చేసుకోండి" align="end" />
+            <RegisterPrompt label="REGISTER NOW FOR FREE" align="end" />
           </div>
           <div className="course-footer-bottom">
             <p className="course-copyright">© GKCS 2026. All Rights Reserved.</p>
@@ -542,7 +554,7 @@ function Index() {
 }
 
 function RegisterPrompt({
-  label = "ఇప్పుడే ఉచితంగా నమోదు చేసుకోండి",
+  label = "REGISTER NOW FOR FREE",
   message,
   align = "center",
 }: {

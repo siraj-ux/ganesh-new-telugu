@@ -187,10 +187,81 @@
     var(--background);
 }
 
+@keyframes course-shine-sweep {
+  0%,
+  35% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+
+  70%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes course-banner-blink {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 0.45rem color-mix(in oklab, var(--course-gold) 45%, transparent));
+  }
+
+  50% {
+    opacity: 0.35;
+    filter: none;
+  }
+}
+
+.course-top-banner {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  overflow: hidden;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--course-gold) 55%, var(--border));
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--course-gold) 14%, var(--background)) 0%,
+      color-mix(in oklab, var(--course-surface) 92%, var(--course-gold)) 50%,
+      color-mix(in oklab, var(--course-gold) 14%, var(--background)) 100%
+    );
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0.6rem 1.8rem -0.8rem color-mix(in oklab, var(--course-gold) 38%, transparent);
+}
+
+.course-top-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--course-gold) 26%, transparent),
+    color-mix(in oklab, var(--foreground) 16%, transparent),
+    transparent
+  );
+  animation: course-shine-sweep 4.2s ease-in-out infinite;
+}
+
+.course-top-banner-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem 1rem;
+  text-align: center;
+  animation: course-banner-blink 1.5s ease-in-out infinite;
+}
+
 .course-hero {
   display: grid;
   gap: 2.25rem;
-  padding-block: 3.25rem 4rem;
+  padding-block: 2.5rem 4rem;
 }
 
 .course-hero-header {
@@ -200,41 +271,63 @@
   border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
 }
 
-.course-hero-eyebrow-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem 1rem;
-}
-
 .course-hero-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.3rem 0.85rem;
-  border: 1px solid color-mix(in oklab, var(--course-gold) 55%, transparent);
+  padding: 0.28rem 0.85rem;
+  border: 1px solid color-mix(in oklab, var(--course-gold) 70%, transparent);
   border-radius: 999px;
-  background: color-mix(in oklab, var(--course-gold) 14%, var(--course-surface));
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--course-gold) 28%, var(--course-surface)),
+    color-mix(in oklab, var(--course-gold) 12%, var(--background))
+  );
   color: var(--course-gold);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 800;
+  box-shadow: 0 0 1rem -0.35rem color-mix(in oklab, var(--course-gold) 55%, transparent);
 }
 
 .course-hero-subbadge {
   color: var(--foreground);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
 }
 
 .course-audience-alert {
+  justify-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
   margin: 0;
+  padding: 0.65rem 1.05rem;
+  border: 1px solid color-mix(in oklab, var(--course-gold) 50%, var(--border));
+  border-left: 4px solid var(--course-red);
+  border-radius: var(--radius);
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--course-red) 14%, var(--course-surface)),
+    color-mix(in oklab, var(--course-gold) 8%, var(--course-surface))
+  );
   color: var(--foreground);
   font-size: 0.96rem;
   font-weight: 700;
-  line-height: 1.55;
+  line-height: 1.5;
+  box-shadow: 0 0.5rem 1.4rem -0.8rem color-mix(in oklab, var(--course-red) 45%, transparent);
 }
 
 .course-audience-alert span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--course-red) 20%, transparent);
+  border: 1px solid color-mix(in oklab, var(--course-red) 55%, transparent);
   color: var(--course-red);
+  font-size: 0.85rem;
+  font-weight: 800;
 }
 
 .course-hero-header h1 {
@@ -245,6 +338,14 @@
   font-weight: 800;
   line-height: 1.28;
   text-wrap: balance;
+}
+
+.course-hero-highlight {
+  text-decoration: underline;
+  text-decoration-color: var(--course-gold);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
 }
 
 .course-hero-subtitle {
@@ -477,6 +578,30 @@
   opacity: 1;
 }
 
+@keyframes course-cta-bounce {
+  0%,
+  58%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  68% {
+    transform: translateY(-4px) scale(1.018);
+  }
+
+  76% {
+    transform: translateY(1px) scale(0.992);
+  }
+
+  84% {
+    transform: translateY(-2px) scale(1.008);
+  }
+
+  92% {
+    transform: translateY(0) scale(1);
+  }
+}
+
 .course-action {
   height: auto;
   min-height: 3.5rem;
@@ -491,13 +616,25 @@
   text-align: center;
   text-decoration: none;
   white-space: normal;
-  transition: filter 160ms ease, transform 160ms ease;
+  box-shadow: 0 0.55rem 1.4rem -0.6rem color-mix(in oklab, var(--course-gold) 45%, transparent);
+  animation: course-cta-bounce 2.8s ease-in-out infinite;
+  transition:
+    filter 180ms ease,
+    box-shadow 220ms ease,
+    transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .course-action:hover {
   background: var(--primary);
   filter: brightness(1.06);
-  transform: translateY(-1px);
+  box-shadow: 0 0.85rem 1.8rem -0.55rem color-mix(in oklab, var(--course-gold) 65%, transparent);
+  animation-play-state: paused;
+  transform: translateY(-3px) scale(1.025);
+}
+
+.course-action:active {
+  animation-play-state: paused;
+  transform: translateY(1px) scale(0.98);
 }
 
 .course-form-submit {
@@ -1088,11 +1225,43 @@
 }
 
 .course-offer-meta {
-  margin: 0.2rem 0 0;
-  color: var(--course-approval);
+  position: relative;
+  overflow: hidden;
+  justify-self: start;
+  margin: 0.4rem 0 0;
+  padding: 0.72rem 1.15rem;
+  border: 1px solid color-mix(in oklab, var(--course-approval) 65%, var(--border));
+  border-left: 4px solid var(--course-approval);
+  border-radius: var(--radius);
+  background: linear-gradient(
+    95deg,
+    color-mix(in oklab, var(--course-approval) 20%, var(--course-surface)),
+    color-mix(in oklab, var(--course-gold) 12%, var(--course-surface)),
+    color-mix(in oklab, var(--course-approval) 16%, var(--course-surface))
+  );
+  color: color-mix(in oklab, var(--course-approval) 75%, var(--foreground));
   font-size: 0.96rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.55;
+  box-shadow:
+    0 0 1.4rem -0.5rem color-mix(in oklab, var(--course-gold) 45%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--course-gold) 35%, transparent);
+}
+
+.course-offer-meta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--course-gold) 28%, transparent),
+    color-mix(in oklab, var(--foreground) 20%, transparent),
+    transparent
+  );
+  animation: course-shine-sweep 3.8s ease-in-out infinite;
 }
 
 /* ---------- Section 9: Sticky Left Intro + Card FAQ Accordion ---------- */
@@ -1287,8 +1456,46 @@
     width: min(100% - 2rem, 78rem);
   }
 
+  .course-top-banner {
+    padding-block: 0.38rem;
+  }
+
+  .course-top-banner-inner {
+    gap: 0.25rem 0.5rem;
+  }
+
+  .course-hero-badge {
+    padding: 0.16rem 0.55rem;
+    font-size: 0.72rem;
+  }
+
+  .course-hero-subbadge {
+    font-size: 0.76rem;
+    line-height: 1.3;
+  }
+
   .course-hero {
-    padding-block: 2.25rem 2.75rem;
+    gap: 1.35rem;
+    padding-block: 1.25rem 2.25rem;
+  }
+
+  .course-hero-header {
+    gap: 0.65rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .course-audience-alert {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    padding: 0.42rem 0.7rem;
+    font-size: 0.74rem;
+    line-height: 1.35;
+  }
+
+  .course-audience-alert span {
+    padding: 0.06rem 0.45rem;
+    font-size: 0.72rem;
   }
 
   .course-form-grid,
@@ -1331,6 +1538,8 @@
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
