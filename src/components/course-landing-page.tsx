@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type RefObject } from "react";
 
 import { Button } from "@/components/ui/button";
 import lessonHighlights from "@/assets/lesson-highlights.jpg";
@@ -29,6 +29,105 @@ const attendeeReviews = [attendeeReview1, attendeeReview2, attendeeReview3, atte
 const strategyImages = [strategy1, strategy2, strategy3];
 const bookReviews = [bookReview1, bookReview2, bookReview3, bookReview4];
 
+interface YouTubePlayerInstance {
+  pauseVideo: () => void;
+  destroy?: () => void;
+}
+
+interface YouTubeNamespace {
+  Player: new (
+    element: HTMLIFrameElement,
+    options: {
+      events?: {
+        onReady?: (event: { target: YouTubePlayerInstance }) => void;
+        onStateChange?: (event: { data: number; target: YouTubePlayerInstance }) => void;
+      };
+    },
+  ) => YouTubePlayerInstance;
+}
+
+interface WindowWithYouTube extends Window {
+  YT?: YouTubeNamespace;
+  onYouTubeIframeAPIReady?: () => void;
+}
+
+let youtubeApiPromise: Promise<YouTubeNamespace> | null = null;
+
+/** Lazily loads YouTube's IFrame API once on first video playback. */
+function loadYouTubeIframeApi(): Promise<YouTubeNamespace> {
+  if (typeof window === "undefined") {
+    return Promise.reject(new Error("YouTube API requires a browser environment"));
+  }
+
+  const win = window as WindowWithYouTube;
+  if (win.YT?.Player) {
+    return Promise.resolve(win.YT);
+  }
+
+  if (youtubeApiPromise) {
+    return youtubeApiPromise;
+  }
+
+  youtubeApiPromise = new Promise<YouTubeNamespace>((resolve, reject) => {
+    const previousReady = win.onYouTubeIframeAPIReady;
+    win.onYouTubeIframeAPIReady = () => {
+      previousReady?.();
+      if (win.YT?.Player) {
+        resolve(win.YT);
+      } else {
+        reject(new Error("YouTube IFrame API loaded without YT.Player"));
+      }
+    };
+
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      'script[src="https://www.youtube.com/iframe_api"]',
+    );
+    if (!existingScript) {
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      script.onerror = () => {
+        youtubeApiPromise = null;
+        reject(new Error("Failed to load YouTube IFrame API"));
+      };
+      document.head.appendChild(script);
+    }
+  });
+
+  return youtubeApiPromise;
+}
+
+/** Triggers a callback when a previously visible section scrolls out of the viewport. */
+function usePauseOnScrollOut(ref: RefObject<HTMLElement | null>, onExit: () => void) {
+  const onExitRef = useRef(onExit);
+  onExitRef.current = onExit;
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    let wasVisible = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            wasVisible = true;
+          } else if (wasVisible) {
+            wasVisible = false;
+            onExitRef.current();
+          }
+        }
+      },
+      { threshold: 0 },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [ref]);
+}
+
 export interface CourseLandingContent {
   topBanner: {
     badge: string;
@@ -40,6 +139,8 @@ export interface CourseLandingContent {
     headlineLead: string;
     headlineHighlight: string;
     subtitle: string;
+    videoId: string;
+    videoStartSeconds?: number | undefined;
     countdownLabel: string;
     scheduleLine: string;
     formatLine: string;
@@ -52,7 +153,7 @@ export interface CourseLandingContent {
   };
   highlights: {
     heading: string;
-    lead?: string;
+    lead?: string | undefined;
     points: string[];
     ctaLabel: string;
   };
@@ -70,7 +171,7 @@ export interface CourseLandingContent {
   };
   attendees: {
     heading: string;
-    lead?: string;
+    lead?: string | undefined;
     ctaLabel: string;
     ctaMessage: string;
   };
@@ -86,7 +187,7 @@ export interface CourseLandingContent {
     heading: string;
     ctaLabel: string;
   };
-  questionBandText?: string;
+  questionBandText?: string | undefined;
   mentor: {
     label: string;
     name: string;
@@ -110,7 +211,7 @@ export interface CourseLandingContent {
     items: Array<{
       question: string;
       paragraphs: string[];
-      note?: string;
+      note?: string | undefined;
     }>;
   };
   footer: {
@@ -141,7 +242,7 @@ export function createCourseHead({
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
       { rel: "preconnect", href: "https://i.ytimg.com" },
-      { rel: "preconnect", href: "https://www.youtube-nocookie.com" },
+      { rel: "preconnect", href: "https://www.youtube.com" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Roboto:wght@400;500;600;700;800&display=swap",
@@ -157,6 +258,39 @@ function getRemainingSeconds() {
 /** Shared course landing page layout parameterized by localized content copy. */
 export function CourseLandingPage({ content }: { content: CourseLandingContent }) {
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const testimonialSectionRef = useRef<HTMLElement | null>(null);
+  const videoPausersRef = useRef<Map<string, () => void>>(new Map());
+
+  const registerPause = useCallback((instanceId: string, pauseFn: () => void) => {
+    videoPausersRef.current.set(instanceId, pauseFn);
+    return () => {
+      videoPausersRef.current.delete(instanceId);
+    };
+  }, []);
+
+  const handlePlayStarted = useCallback((activeId: string) => {
+    for (const [id, pauseFn] of videoPausersRef.current.entries()) {
+      if (id !== activeId) {
+        pauseFn();
+      }
+    }
+  }, []);
+
+  const pauseHeroVideo = useCallback(() => {
+    videoPausersRef.current.get("hero")?.();
+  }, []);
+
+  const pauseTestimonialVideos = useCallback(() => {
+    for (const [id, pauseFn] of videoPausersRef.current.entries()) {
+      if (id.startsWith("testimonial-")) {
+        pauseFn();
+      }
+    }
+  }, []);
+
+  usePauseOnScrollOut(heroSectionRef, pauseHeroVideo);
+  usePauseOnScrollOut(testimonialSectionRef, pauseTestimonialVideos);
 
   useEffect(() => {
     setSecondsLeft(getRemainingSeconds());
@@ -174,7 +308,7 @@ export function CourseLandingPage({ content }: { content: CourseLandingContent }
 
   return (
     <main className="course-page">
-      <section className="course-hero-section">
+      <section className="course-hero-section" ref={heroSectionRef}>
         <div className="course-top-banner">
           <div className="course-container course-top-banner-inner">
             <span className="course-hero-badge">{content.topBanner.badge}</span>
@@ -197,9 +331,13 @@ export function CourseLandingPage({ content }: { content: CourseLandingContent }
             <div className="course-hero-media">
               <div className="course-video course-hero-video">
                 <YouTubeEmbed
-                  videoId="ew7WqEDmF7E"
+                  instanceId="hero"
+                  videoId={content.hero.videoId}
+                  startSeconds={content.hero.videoStartSeconds}
                   title="Stock Market Masterclass introduction video"
                   priority
+                  registerPause={registerPause}
+                  onPlayStarted={handlePlayStarted}
                 />
               </div>
               <div className="course-hero-meta-strip">
@@ -309,7 +447,7 @@ export function CourseLandingPage({ content }: { content: CourseLandingContent }
         </div>
       </section>
 
-      <section className="course-section course-attendee-section">
+      <section className="course-section course-attendee-section" ref={testimonialSectionRef}>
         <div className="course-container">
           <div className="course-split-header">
             <div className="course-header-stack">
@@ -331,8 +469,11 @@ export function CourseLandingPage({ content }: { content: CourseLandingContent }
               {attendeeVideos.map((videoId, index) => (
                 <div className="course-video course-review-video" key={videoId}>
                   <YouTubeEmbed
+                    instanceId={`testimonial-${index}`}
                     videoId={videoId}
                     title={`Webinar attendee review video ${index + 1}`}
+                    registerPause={registerPause}
+                    onPlayStarted={handlePlayStarted}
                   />
                 </div>
               ))}
@@ -486,25 +627,115 @@ export function CourseLandingPage({ content }: { content: CourseLandingContent }
   );
 }
 
-/** Lite facade that defers mounting the YouTube player iframe until user click. */
+/** Lite facade that defers mounting the YouTube player until click and exposes pause control. */
 function YouTubeEmbed({
+  instanceId,
   videoId,
+  startSeconds,
   title,
   priority = false,
+  registerPause,
+  onPlayStarted,
 }: {
+  instanceId: string;
   videoId: string;
+  startSeconds?: number | undefined;
   title: string;
   priority?: boolean;
+  registerPause: (id: string, pause: () => void) => () => void;
+  onPlayStarted: (id: string) => void;
 }) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [origin, setOrigin] = useState("");
   const [thumbVariant, setThumbVariant] = useState<"maxresdefault" | "hqdefault">(
     priority ? "maxresdefault" : "hqdefault",
   );
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const playerRef = useRef<YouTubePlayerInstance | null>(null);
+  const pendingPauseRef = useRef(false);
+  const iframeDomId = useId();
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
+
+  useEffect(() => {
+    const unregister = registerPause(instanceId, () => {
+      pendingPauseRef.current = true;
+      playerRef.current?.pauseVideo?.();
+      iframeRef.current?.contentWindow?.postMessage(
+        JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
+        "*",
+      );
+    });
+
+    return unregister;
+  }, [instanceId, registerPause]);
+
+  useEffect(() => {
+    if (!isPlaying || !iframeRef.current) {
+      return;
+    }
+
+    let cancelled = false;
+    const iframeElement = iframeRef.current;
+
+    void loadYouTubeIframeApi()
+      .then((YT) => {
+        if (cancelled) {
+          return;
+        }
+        const player = new YT.Player(iframeElement, {
+          events: {
+            onReady: (event) => {
+              if (cancelled) {
+                return;
+              }
+              if (pendingPauseRef.current) {
+                pendingPauseRef.current = false;
+                event.target.pauseVideo();
+              }
+            },
+            onStateChange: (event) => {
+              if (event.data === 1) {
+                pendingPauseRef.current = false;
+                onPlayStarted(instanceId);
+              }
+            },
+          },
+        });
+        playerRef.current = player;
+      })
+      .catch(() => {
+        // Fallback postMessage pause still works via enablejsapi=1 even if API script fails.
+      });
+
+    return () => {
+      cancelled = true;
+      playerRef.current?.destroy?.();
+      playerRef.current = null;
+    };
+  }, [instanceId, isPlaying, onPlayStarted]);
 
   if (isPlaying) {
+    const params = new URLSearchParams({
+      enablejsapi: "1",
+      autoplay: "1",
+      rel: "0",
+      playsinline: "1",
+    });
+    if (origin) {
+      params.set("origin", origin);
+    }
+    if (startSeconds !== undefined && startSeconds > 0) {
+      params.set("start", String(startSeconds));
+    }
+
     return (
       <iframe
-        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
+        id={iframeDomId}
+        ref={iframeRef}
+        src={`https://www.youtube.com/embed/${videoId}?${params.toString()}`}
         title={title}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
@@ -517,7 +748,11 @@ function YouTubeEmbed({
       type="button"
       className="course-video-facade"
       aria-label={`Play ${title}`}
-      onClick={() => setIsPlaying(true)}
+      onClick={() => {
+        pendingPauseRef.current = false;
+        onPlayStarted(instanceId);
+        setIsPlaying(true);
+      }}
     >
       <img
         src={`https://i.ytimg.com/vi/${videoId}/${thumbVariant}.jpg`}
@@ -550,7 +785,7 @@ function RegisterPrompt({
   align = "center",
 }: {
   label?: string;
-  message?: string;
+  message?: string | undefined;
   align?: "start" | "center" | "end";
 }) {
   return (

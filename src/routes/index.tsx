@@ -19,6 +19,7 @@ const teluguPageContent: CourseLandingContent = {
     headlineHighlight: "ఏ స్టాక్స్‌లో ఎందుకు పెట్టుబడి పెట్టాలో తెలుసుకోండి!",
     subtitle:
       "Learn how to identify strong businesses, evaluate stocks and make more informed investment decisions.",
+    videoId: "ew7WqEDmF7E",
     countdownLabel: "ఉచిత రిజిస్ట్రేషన్ ముగియడానికి మిగిలిన సమయం",
     scheduleLine: "తేదీ: డిసెంబర్ 3, గురువారం | సమయం: సాయంత్రం 7:00 గంటలకు",
     formatLine: "భాష: తెలుగు | లైవ్ ఆన్‌లైన్ మాస్టర్‌క్లాస్",

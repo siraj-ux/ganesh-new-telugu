@@ -19,6 +19,8 @@ const englishPageContent: CourseLandingContent = {
     headlineHighlight: "Understand What You're Investing In.",
     subtitle:
       "Learn how to identify strong businesses, evaluate stocks and make more informed investment decisions.",
+    videoId: "eNUfnbzLr7M",
+    videoStartSeconds: 4,
     countdownLabel: "FREE REGISTRATION CLOSES IN",
     scheduleLine: "Date: 3rd December, Thursday | Time: 7:00 PM IST",
     formatLine: "Language: Telugu | Format: Live Online Masterclass",
