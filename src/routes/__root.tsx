@@ -83,13 +83,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Stock Market Webinar Telugu" },
       {
         name: "description",
-        content: "మంచి స్టాక్‌లను ఎంచుకోవడం మరియు మరింత లాభoగా సంపాదించడం నేర్చుకోండి",
+        content:
+          "మంచి కంపెనీలను గుర్తించడం, స్టాక్స్‌ను విశ్లేషించడం మరియు అవగాహనతో పెట్టుబడి నిర్ణయాలు తీసుకోవడం నేర్చుకోండి.",
       },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Stock Market Webinar Telugu" },
       {
         property: "og:description",
-        content: "మంచి స్టాక్‌లను ఎంచుకోవడం మరియు మరింత లాభoగా సంపాదించడం నేర్చుకోండి",
+        content:
+          "మంచి కంపెనీలను గుర్తించడం, స్టాక్స్‌ను విశ్లేషించడం మరియు అవగాహనతో పెట్టుబడి నిర్ణయాలు తీసుకోవడం నేర్చుకోండి.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

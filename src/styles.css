@@ -195,19 +195,65 @@
 
 .course-hero-header {
   display: grid;
-  gap: 1.15rem;
+  gap: 1rem;
   padding-bottom: 1.75rem;
   border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+}
+
+.course-hero-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.course-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid color-mix(in oklab, var(--course-gold) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--course-gold) 14%, var(--course-surface));
+  color: var(--course-gold);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.course-hero-subbadge {
+  color: var(--foreground);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.course-audience-alert {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.course-audience-alert span {
+  color: var(--course-red);
 }
 
 .course-hero-header h1 {
   max-width: 66rem;
   margin: 0;
   color: var(--course-gold);
-  font-size: clamp(2.15rem, 4.2vw, 3.55rem);
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
   font-weight: 800;
   line-height: 1.28;
   text-wrap: balance;
+}
+
+.course-hero-subtitle {
+  max-width: 56rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.65;
 }
 
 .course-proof {
@@ -318,6 +364,14 @@
   line-height: 1.5;
 }
 
+.course-meta-format {
+  margin: 0;
+  color: var(--course-gold);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
 .course-registration {
   display: flex;
   flex-direction: column;
@@ -331,13 +385,15 @@
 }
 
 .course-registration-header {
+  display: grid;
+  gap: 0.45rem;
   padding-bottom: 1.1rem;
   margin-bottom: 1.25rem;
   border-bottom: 1px solid var(--border);
 }
 
 .course-registration-intro {
-  margin: 0 0 0.45rem;
+  margin: 0;
   color: var(--course-gold);
   font-size: 0.98rem;
   font-weight: 700;
@@ -346,9 +402,37 @@
 
 .course-registration h2 {
   margin: 0;
-  font-size: 1.95rem;
+  font-size: 1.65rem;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.25;
+}
+
+.course-registration-scarcity {
+  margin: 0.15rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.course-registration-fee {
+  justify-self: start;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--course-approval) 18%, transparent);
+  color: var(--course-approval);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.course-whatsapp-note {
+  margin: 1rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: center;
 }
 
 .course-registration form {
@@ -394,15 +478,19 @@
 }
 
 .course-action {
+  height: auto;
   min-height: 3.5rem;
-  padding-inline: 1.65rem;
+  padding: 0.85rem 1.65rem;
   border: 0;
   border-radius: 999px;
   background: var(--primary);
   color: var(--primary-foreground);
   font-size: 1rem;
   font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
   text-decoration: none;
+  white-space: normal;
   transition: filter 160ms ease, transform 160ms ease;
 }
 
@@ -437,6 +525,28 @@
 
 .course-accent-heading {
   color: var(--course-gold);
+}
+
+.course-header-stack {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.course-section-subheading {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.course-section-lead {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.65;
 }
 
 .course-split-header {
@@ -521,6 +631,35 @@
   text-wrap: balance;
 }
 
+.course-learn-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-learn-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: var(--course-ink);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.course-learn-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--course-gold);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--course-ink) 20%, transparent);
+}
+
 .course-highlights-frame {
   padding: 0.85rem;
   border: 1px solid color-mix(in oklab, var(--course-ink) 12%, transparent);
@@ -543,22 +682,27 @@
 
 .course-bonus-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
 .course-bonus-item {
+  grid-column: span 2;
   display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr);
-  align-items: center;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
   min-width: 0;
-  padding: 1.35rem;
+  padding: 1.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--course-surface);
   text-align: left;
   transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.course-bonus-item:nth-child(-n + 2) {
+  grid-column: span 3;
 }
 
 .course-bonus-item:hover {
@@ -582,12 +726,36 @@
   object-fit: contain;
 }
 
-.course-bonus-item p {
+.course-bonus-body {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.course-freebie-badge {
+  justify-self: start;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--course-gold) 16%, var(--background));
+  color: var(--course-gold);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.course-bonus-body h3 {
   margin: 0;
   color: var(--foreground);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.6;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.course-bonus-item p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.65;
 }
 
 /* ---------- Section 4: Side-by-Side Watch & Read Proof Arena ---------- */
@@ -654,6 +822,34 @@
 
 .course-process-copy .course-accent-heading {
   color: var(--course-ink);
+}
+
+.course-process-steps {
+  display: grid;
+  gap: 0.95rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-process-steps li {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.course-step-tag {
+  color: var(--course-band);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.course-process-steps p {
+  margin: 0;
+  color: var(--course-ink);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.6;
 }
 
 .course-body-copy {
@@ -851,10 +1047,9 @@
 }
 
 .course-guarantee-card {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   align-items: center;
-  justify-content: space-between;
   gap: 1.5rem 2.5rem;
   padding: 2.25rem 2.5rem;
   border: 1px solid color-mix(in oklab, var(--course-gold) 45%, var(--border));
@@ -866,20 +1061,38 @@
 
 .course-guarantee-copy {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.65rem;
+}
+
+.course-offer-kicker {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .course-guarantee-band {
   color: var(--course-gold);
-  font-size: 1.85rem;
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
   font-weight: 800;
-  line-height: 1.3;
+  line-height: 1.32;
 }
 
 .course-offer-line {
   margin: 0;
-  font-size: 1.15rem;
+  color: var(--muted-foreground);
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.course-offer-meta {
+  margin: 0.2rem 0 0;
+  color: var(--course-approval);
+  font-size: 0.96rem;
   font-weight: 700;
+  line-height: 1.55;
 }
 
 /* ---------- Section 9: Sticky Left Intro + Card FAQ Accordion ---------- */
@@ -958,6 +1171,7 @@
 }
 
 .course-footer-brand {
+  max-width: 44rem;
   text-align: left;
 }
 
@@ -971,6 +1185,14 @@
   margin-top: 0.2rem;
   color: var(--course-ink);
   font-size: 0.95rem;
+}
+
+.course-footer-disclaimer {
+  margin: 0.75rem 0 0;
+  color: color-mix(in oklab, var(--course-ink) 78%, transparent);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.65;
 }
 
 .course-footer-bottom {
@@ -1019,7 +1241,8 @@
     position: static;
   }
 
-  .course-split-header {
+  .course-split-header,
+  .course-guarantee-card {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
@@ -1037,6 +1260,11 @@
 @media (max-width: 760px) {
   .course-bonus-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-bonus-item,
+  .course-bonus-item:nth-child(-n + 2) {
+    grid-column: auto;
   }
 
   .course-strategy-grid {
@@ -1072,7 +1300,7 @@
 
   .course-bonus-item {
     grid-template-columns: minmax(0, 1fr);
-    text-align: center;
+    text-align: left;
   }
 
   .course-bonus-item img {
