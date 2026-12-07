@@ -1,19 +1,49 @@
-import { QueryClient } from "@tanstack/react-query";
-import { createRouter, rootRouteId } from "@tanstack/react-router";
-import { describe, expect, it } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { describe, expect, it, vi } from "vitest";
 
-import { routeTree } from "@/routeTree.gen";
+import { AppRoutes } from "@/App";
 
-// Match routes without running loaders or rendering: loaders may need a server or
-// network the test run lacks, and jsdom never loads the stylesheets React waits on.
+vi.mock("@/hooks/useWhatsAppRedirect", () => ({
+  useWhatsAppRedirect: () => 5,
+}));
+
+function renderRoute(path: string) {
+  const queryClient = new QueryClient();
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={[path]}>
+        <AppRoutes />
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+}
+
 describe("App routing", () => {
-  it("matches a page for / and /english instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  it("renders Telugu landing page on /", () => {
+    renderRoute("/");
+    expect(screen.getByText(/స్టాక్స్ కొనడం మాత్రమే కాదు/i)).toBeInTheDocument();
+  });
 
-    const rootMatches = router.matchRoutes("/");
-    const englishMatches = router.matchRoutes("/english");
+  it("renders English landing page on /english", () => {
+    renderRoute("/english");
+    expect(screen.getByText(/Don't Just Buy Stocks/i)).toBeInTheDocument();
+  });
 
-    expect(rootMatches.at(-1)?.routeId).not.toBe(rootRouteId);
-    expect(englishMatches.at(-1)?.routeId).toBe("/english");
+  it.each(["/ty", "/tytelugu"])("renders Telugu thank-you page on %s", (path) => {
+    renderRoute(path);
+    expect(screen.getByText(/మీ రిజిస్ట్రేషన్ పూర్తయింది/i)).toBeInTheDocument();
+  });
+
+  it("renders English thank-you page on /ty-english", () => {
+    renderRoute("/ty-english");
+    expect(screen.getByText(/You’re all set\. Please join WhatsApp/i)).toBeInTheDocument();
+  });
+
+  it("renders NotFound page on unknown routes", () => {
+    renderRoute("/does-not-exist");
+    expect(screen.getByText("404")).toBeInTheDocument();
+    expect(screen.getByText(/Page not found/i)).toBeInTheDocument();
   });
 });

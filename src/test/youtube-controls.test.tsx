@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { Route as EnglishRoute } from "@/routes/english";
-import { Route as IndexRoute } from "@/routes/index";
+import { English } from "@/pages/English";
+import { Index } from "@/pages/Index";
 
 type ObserverCallback = (entries: IntersectionObserverEntry[]) => void;
 
@@ -37,11 +37,7 @@ describe("YouTube video controls", () => {
   });
 
   function renderEnglishPage() {
-    const EnglishComponent = EnglishRoute.options.component;
-    if (!EnglishComponent) {
-      throw new Error("English route component missing");
-    }
-    return render(<EnglishComponent />);
+    return render(<English />);
   }
 
   function mockIframePostMessage(iframe: HTMLIFrameElement) {
@@ -54,9 +50,7 @@ describe("YouTube video controls", () => {
   }
 
   function triggerIntersect(sectionClass: string, isIntersecting: boolean) {
-    const record = observerRecords.find((item) =>
-      item.element.classList.contains(sectionClass),
-    );
+    const record = observerRecords.find((item) => item.element.classList.contains(sectionClass));
     if (!record) {
       throw new Error(`No observer registered for ${sectionClass}`);
     }
@@ -111,9 +105,7 @@ describe("YouTube video controls", () => {
       "*",
     );
 
-    const review1Iframe = screen.getByTitle(
-      "Webinar attendee review video 1",
-    ) as HTMLIFrameElement;
+    const review1Iframe = screen.getByTitle("Webinar attendee review video 1") as HTMLIFrameElement;
     const review1PostMessage = mockIframePostMessage(review1Iframe);
 
     // Playing testimonial video 2 pauses testimonial video 1.
@@ -126,9 +118,7 @@ describe("YouTube video controls", () => {
       "*",
     );
 
-    const review2Iframe = screen.getByTitle(
-      "Webinar attendee review video 2",
-    ) as HTMLIFrameElement;
+    const review2Iframe = screen.getByTitle("Webinar attendee review video 2") as HTMLIFrameElement;
     const review2PostMessage = mockIframePostMessage(review2Iframe);
 
     // Scrolling out of the testimonial section pauses active testimonial video.
@@ -141,45 +131,46 @@ describe("YouTube video controls", () => {
   });
 
   it.each([
-    ["telugu (/)", IndexRoute],
-    ["english (/english)", EnglishRoute],
-  ])("places CTA in hero and runs 5-minute countdown + CTA in bottom sticky banner on %s", (_label, route) => {
-    const Component = route.options.component;
-    if (!Component) {
-      throw new Error("Route component missing");
-    }
-    vi.useFakeTimers();
-    try {
-      const { container } = render(<Component />);
+    ["telugu (/)", Index],
+    ["english (/english)", English],
+  ])(
+    "places CTA in hero and runs 5-minute countdown + CTA in bottom sticky banner on %s",
+    (_label, Component) => {
+      vi.useFakeTimers();
+      try {
+        const { container } = render(<Component />);
 
-      const heroSection = container.querySelector(".course-hero-section");
-      expect(heroSection?.querySelector(".course-countdown")).toBeNull();
+        const heroSection = container.querySelector(".course-hero-section");
+        expect(heroSection?.querySelector(".course-countdown")).toBeNull();
 
-      const heroMetaCta = heroSection?.querySelector<HTMLAnchorElement>(".course-hero-meta-cta");
-      expect(heroMetaCta).not.toBeNull();
-      expect(heroMetaCta?.getAttribute("href")).toBe("#hero-3");
+        const heroMetaCta = heroSection?.querySelector<HTMLAnchorElement>(".course-hero-meta-cta");
+        expect(heroMetaCta).not.toBeNull();
+        expect(heroMetaCta?.getAttribute("href")).toBe("#hero-3");
 
-      const bottomSticky = container.querySelector(".course-bottom-sticky");
-      expect(bottomSticky).not.toBeNull();
+        const bottomSticky = container.querySelector(".course-bottom-sticky");
+        expect(bottomSticky).not.toBeNull();
 
-      const countdownValue = bottomSticky?.querySelector(".course-countdown-value");
-      expect(countdownValue?.textContent?.trim()).toBe("00 : 05 : 00");
+        const countdownValue = bottomSticky?.querySelector(".course-countdown-value");
+        expect(countdownValue?.textContent?.trim()).toBe("00 : 05 : 00");
 
-      act(() => {
-        vi.advanceTimersByTime(1000);
-      });
-      expect(countdownValue?.textContent?.trim()).toBe("00 : 04 : 59");
+        act(() => {
+          vi.advanceTimersByTime(1000);
+        });
+        expect(countdownValue?.textContent?.trim()).toBe("00 : 04 : 59");
 
-      act(() => {
-        vi.advanceTimersByTime(299 * 1000);
-      });
-      expect(countdownValue?.textContent?.trim()).toBe("00 : 00 : 00");
+        act(() => {
+          vi.advanceTimersByTime(299 * 1000);
+        });
+        expect(countdownValue?.textContent?.trim()).toBe("00 : 00 : 00");
 
-      const bottomCta = bottomSticky?.querySelector<HTMLAnchorElement>(".course-bottom-sticky-cta");
-      expect(bottomCta).not.toBeNull();
-      expect(bottomCta?.getAttribute("href")).toBe("#hero-3");
-    } finally {
-      vi.useRealTimers();
-    }
-  });
+        const bottomCta = bottomSticky?.querySelector<HTMLAnchorElement>(
+          ".course-bottom-sticky-cta",
+        );
+        expect(bottomCta).not.toBeNull();
+        expect(bottomCta?.getAttribute("href")).toBe("#hero-3");
+      } finally {
+        vi.useRealTimers();
+      }
+    },
+  );
 });
