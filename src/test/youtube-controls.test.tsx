@@ -163,6 +163,18 @@ describe("YouTube video controls", () => {
         });
         expect(countdownValue?.textContent?.trim()).toBe("00 : 00 : 00");
 
+        act(() => {
+          const event = new Event("pageshow") as PageTransitionEvent;
+          Object.defineProperty(event, "persisted", { value: true });
+          window.dispatchEvent(event);
+        });
+        expect(countdownValue?.textContent?.trim()).toBe("00 : 05 : 00");
+
+        act(() => {
+          vi.advanceTimersByTime(1000);
+        });
+        expect(countdownValue?.textContent?.trim()).toBe("00 : 04 : 59");
+
         const bottomCta = bottomSticky?.querySelector<HTMLAnchorElement>(
           ".course-bottom-sticky-cta",
         );
