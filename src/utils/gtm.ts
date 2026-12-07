@@ -4,6 +4,7 @@ declare global {
   interface Window {
     dataLayer: Array<Record<string, unknown>>;
     gtag?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -154,4 +155,35 @@ export const trackPurchase = (order: Order) => {
     })),
     ...getUTMParams(),
   });
+};
+
+export const trackGtagConversion = () => {
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("event", "conversion", {
+      send_to: "AW-123456789/AbCdEfGhIjKlMnOpQrS",
+      value: 0.0,
+      currency: CURRENCY,
+    });
+  }
+};
+
+export const trackFbLead = ({
+  pageName,
+  email,
+  phone,
+  city,
+}: {
+  pageName: string;
+  email: string;
+  phone: string;
+  city: string;
+}) => {
+  if (typeof window !== "undefined" && typeof window.fbq === "function") {
+    window.fbq("track", "Lead", {
+      content_name: pageName,
+      em: email.toLowerCase(),
+      ph: phone,
+      ct: city,
+    });
+  }
 };

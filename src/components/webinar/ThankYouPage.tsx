@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { ThankYouSection, type ThankYouCopy } from "@/components/webinar/ThankYouSection";
-import { dateServiceUrl, PAGE_CODE_GA } from "@/config/funnel";
+import { dateServiceUrl, PAGE_CODE_FB, PAGE_CODE_GA } from "@/config/funnel";
 import { useWhatsAppRedirect } from "@/hooks/useWhatsAppRedirect";
 import { trackPurchase } from "@/utils/gtm";
 import { DISCOUNTED_PRICE, type Order, type Product } from "@/utils/product-info";
@@ -11,13 +11,15 @@ interface ThankYouPageProps {
   order: Order;
   copy: ThankYouCopy;
   programCode?: string;
+  channel?: "ga" | "fb";
 }
 
 export function ThankYouPage({
   product,
   order,
   copy,
-  programCode = PAGE_CODE_GA,
+  channel = "ga",
+  programCode = channel === "fb" ? PAGE_CODE_FB : PAGE_CODE_GA,
 }: ThankYouPageProps) {
   const [waLink, setWaLink] = useState<string>("");
   const [loading, setLoading] = useState(true);
@@ -33,25 +35,42 @@ export function ThankYouPage({
 
     try {
       const alreadyTrackedGTM = window.localStorage?.getItem(`gtm_tracked_${paymentId}`);
-      if (alreadyTrackedGTM) return;
+      if (!alreadyTrackedGTM) {
+        trackPurchase({
+          ...order,
+          value: DISCOUNTED_PRICE,
+          transaction_id: paymentId,
+          items: [{ ...product }],
+        });
+        window.localStorage?.setItem(`gtm_tracked_${paymentId}`, "true");
+      }
     } catch {
-      /* storage unavailable */
+      trackPurchase({
+        ...order,
+        value: DISCOUNTED_PRICE,
+        transaction_id: paymentId,
+        items: [{ ...product }],
+      });
     }
 
-    trackPurchase({
-      ...order,
-      value: DISCOUNTED_PRICE,
-      transaction_id: paymentId,
-      items: [{ ...product }],
-    });
-
-    try {
-      window.localStorage?.setItem(`gtm_tracked_${paymentId}`, "true");
-    } catch {
-      /* storage unavailable */
+    if (channel === "fb" && typeof window.fbq === "function") {
+      try {
+        const alreadyTrackedFB = window.localStorage?.getItem(`fb_tracked_${paymentId}`);
+        if (!alreadyTrackedFB) {
+          window.fbq("track", "CompleteRegistration", {
+            content_name: programCode,
+            currency: order.currency,
+            value: DISCOUNTED_PRICE,
+          });
+          window.localStorage?.setItem(`fb_tracked_${paymentId}`, "true");
+        }
+      } catch {
+        /* storage unavailable */
+      }
     }
+
     purchaseFired.current = true;
-  }, [order, product]);
+  }, [channel, order, product, programCode]);
 
   useEffect(() => {
     let ignore = false;

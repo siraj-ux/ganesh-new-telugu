@@ -4,24 +4,31 @@ import { AddToCartButton } from "@/components/AddToCartButton";
 import { SubscribeButton } from "@/components/SubscribeButton";
 import { YouTubeEmbed } from "@/components/webinar/YouTubeEmbed";
 import type { CourseLandingContent } from "@/config/course";
-import {
-  INTAKE_GA_URL,
-  PAGE_CODE_GA,
-  THANKYOU_ENGLISH_URL,
-  THANKYOU_TELUGU_URL,
-} from "@/config/funnel";
 import { useGoogleSheet } from "@/hooks/useGoogleSheet";
 import { shouldSendLead } from "@/lib/leadGuard";
 import { getUTMParams, trackFormError, trackFormSubmit } from "@/utils/gtm";
-import { GA_PRODUCT, TELUGU_GA_PRODUCT } from "@/utils/product-info";
+import type { Product } from "@/utils/product-info";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-interface HeroSectionProps {
+export interface HeroFunnelConfig {
+  pageName: string;
+  intakeUrl: string;
+  defaultUtmSource: "ga" | "fb";
+  product: Product;
+  thankYouUrl: string;
+  onTrackLead?: (lead: { email: string; phone: string; city: string }) => void;
+}
+
+export interface HeroSectionProps {
   sectionRef: RefObject<HTMLElement | null>;
   content: CourseLandingContent;
   registerPause: (id: string, pause: () => void) => () => void;
   onPlayStarted: (id: string) => void;
+}
+
+interface SharedHeroSectionProps extends HeroSectionProps {
+  funnel: HeroFunnelConfig;
 }
 
 export function HeroSection({
@@ -29,7 +36,8 @@ export function HeroSection({
   content,
   registerPause,
   onPlayStarted,
-}: HeroSectionProps) {
+  funnel,
+}: SharedHeroSectionProps) {
   const { sendToGoogleSheet } = useGoogleSheet();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -48,11 +56,6 @@ export function HeroSection({
     return () => window.removeEventListener("pageshow", onPageShow);
   }, []);
 
-  const pageName = content.tracking?.pageName || PAGE_CODE_GA;
-  const isEnglish = content.tracking?.productKey === "english";
-  const product = isEnglish ? GA_PRODUCT : TELUGU_GA_PRODUCT;
-  const thankYouUrl = isEnglish ? THANKYOU_ENGLISH_URL : THANKYOU_TELUGU_URL;
-
   const validationError = useMemo(() => {
     if (form.first_name.trim().length < 2) return "Please enter your first name.";
     if (!EMAIL_RE.test(form.email.trim())) return "Please enter a valid email address.";
@@ -70,7 +73,7 @@ export function HeroSection({
 
     if (validationError) {
       setErrorMessage(validationError);
-      trackFormError({ formName: pageName, errorMessage: validationError });
+      trackFormError({ formName: funnel.pageName, errorMessage: validationError });
       return;
     }
 
@@ -78,35 +81,35 @@ export function HeroSection({
     setIsSubmitting(true);
 
     const track = getUTMParams();
-    const utmSource = track.utm_source && track.utm_source !== "direct" ? track.utm_source : "ga";
+    const utmSource =
+      track.utm_source && track.utm_source !== "direct"
+        ? track.utm_source
+        : funnel.defaultUtmSource;
     const weburl = window.location.href;
     const cleanPhone = form.whatsapp_number.replace(/\D/g, "");
+    const cleanName = form.first_name.trim();
+    const cleanEmail = form.email.trim();
+    const cleanCity = form.city.trim();
 
     trackFormSubmit({
-      formName: pageName,
+      formName: funnel.pageName,
       formData: {
-        name: form.first_name.trim(),
-        email: form.email.trim(),
+        name: cleanName,
+        email: cleanEmail,
         phone: cleanPhone,
-        city: form.city.trim(),
+        city: cleanCity,
       },
     });
 
-    if (typeof window !== "undefined" && typeof window.gtag === "function") {
-      window.gtag("event", "conversion", {
-        send_to: "AW-123456789/AbCdEfGhIjKlMnOpQrS",
-        value: 0.0,
-        currency: "INR",
-      });
-    }
+    funnel.onTrackLead?.({ email: cleanEmail, phone: cleanPhone, city: cleanCity });
 
     const pabblyPayload: Record<string, string> = {
-      name: form.first_name.trim(),
-      first_name: form.first_name.trim(),
-      email: form.email.trim(),
+      name: cleanName,
+      first_name: cleanName,
+      email: cleanEmail,
       phone: cleanPhone,
       whatsapp_number: cleanPhone,
-      city: form.city.trim(),
+      city: cleanCity,
       utm_source: utmSource,
       utm_medium: track.utm_medium,
       utm_campaign: track.utm_campaign,
@@ -114,20 +117,20 @@ export function HeroSection({
       utm_content: track.utm_content,
       gclid: track.gclid,
       fbclid: track.fbclid,
-      page_name: pageName,
+      page_name: funnel.pageName,
       weburl,
     };
 
     const sheetPayload = {
-      name: form.first_name.trim(),
-      email: form.email.trim(),
+      name: cleanName,
+      email: cleanEmail,
       phone: cleanPhone,
-      city: form.city.trim(),
+      city: cleanCity,
       profession: "",
       objective: "",
       utm_source: utmSource,
       page_url: weburl,
-      workshop_name: pageName,
+      workshop_name: funnel.pageName,
       utm_medium: track.utm_medium,
       utm_campaign: track.utm_campaign,
       utm_term: track.utm_term,
@@ -138,8 +141,8 @@ export function HeroSection({
 
     try {
       await Promise.all([
-        shouldSendLead(form.email, cleanPhone)
-          ? fetch(INTAKE_GA_URL, {
+        shouldSendLead(cleanEmail, cleanPhone)
+          ? fetch(funnel.intakeUrl, {
               method: "POST",
               mode: "no-cors",
               headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -153,7 +156,7 @@ export function HeroSection({
     }
 
     const params = new URLSearchParams(pabblyPayload).toString();
-    window.location.href = `${thankYouUrl}?${params}`;
+    window.location.href = `${funnel.thankYouUrl}?${params}`;
   }
 
   return (
@@ -210,7 +213,7 @@ export function HeroSection({
               <p className="course-registration-scarcity">{content.hero.registrationScarcity}</p>
               <p className="course-registration-fee">{content.hero.registrationFee}</p>
             </div>
-            <form action={thankYouUrl} method="get" onSubmit={handleSubmit}>
+            <form action={funnel.thankYouUrl} method="get" onSubmit={handleSubmit}>
               <div className="course-form-grid">
                 <label className="course-field">
                   <span>First Name</span>
@@ -272,7 +275,7 @@ export function HeroSection({
                 className="course-action course-form-submit"
                 disabled={isSubmitting}
                 label={isSubmitting ? "Processing..." : content.hero.submitLabel}
-                product={product}
+                product={funnel.product}
                 type="submit"
               />
             </form>

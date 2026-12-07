@@ -21,25 +21,31 @@ function renderRoute(path: string) {
 }
 
 describe("App routing", () => {
-  it("renders Telugu landing page on /", () => {
-    renderRoute("/");
+  it.each(["/", "/tel-ga", "/tel-fb"])("renders Telugu landing page on %s", (path) => {
+    renderRoute(path);
     expect(screen.getByText(/స్టాక్స్ కొనడం మాత్రమే కాదు/i)).toBeInTheDocument();
   });
 
-  it("renders English landing page on /english", () => {
-    renderRoute("/english");
+  it.each(["/english", "/en-ga", "/en-fb"])("renders English landing page on %s", (path) => {
+    renderRoute(path);
     expect(screen.getByText(/Don't Just Buy Stocks/i)).toBeInTheDocument();
   });
 
-  it.each(["/ty", "/tytelugu"])("renders Telugu thank-you page on %s", (path) => {
-    renderRoute(path);
-    expect(screen.getByText(/మీ రిజిస్ట్రేషన్ పూర్తయింది/i)).toBeInTheDocument();
-  });
+  it.each(["/ty", "/tytelugu", "/ty-tel-ga", "/ty-tel-fb", "/tyfbtelugu"])(
+    "renders Telugu thank-you page on %s",
+    (path) => {
+      renderRoute(path);
+      expect(screen.getByText(/మీ రిజిస్ట్రేషన్ పూర్తయింది/i)).toBeInTheDocument();
+    },
+  );
 
-  it("renders English thank-you page on /ty-english", () => {
-    renderRoute("/ty-english");
-    expect(screen.getByText(/You’re all set\. Please join WhatsApp/i)).toBeInTheDocument();
-  });
+  it.each(["/ty-english", "/ty-en-ga", "/ty-en-fb", "/tyfb"])(
+    "renders English thank-you page on %s",
+    (path) => {
+      renderRoute(path);
+      expect(screen.getByText(/You’re all set\. Please join WhatsApp/i)).toBeInTheDocument();
+    },
+  );
 
   it("renders NotFound page on unknown routes", () => {
     renderRoute("/does-not-exist");

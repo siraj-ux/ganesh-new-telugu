@@ -1,3 +1,4 @@
+import type { ThankYouCopy } from "@/components/webinar/ThankYouSection";
 import { PAGE_CODE_GA } from "@/config/funnel";
 
 export const COUNTDOWN_DURATION_SECONDS = 5 * 60;
@@ -471,4 +472,40 @@ export const englishPageContent: CourseLandingContent = {
     ctaLabel: "REGISTER NOW FOR FREE",
     copyright: "© GKCS 2026. All Rights Reserved.",
   },
+};
+
+export const teluguThankYouCopy: ThankYouCopy = {
+  step1Label: "Step 1: Registered",
+  step2Label: "Step 2: Join WhatsApp",
+  title: "Registration Successful",
+  subtitle: "మీ రిజిస్ట్రేషన్ పూర్తయింది. తదుపరి అప్‌డేట్స్ కోసం దయచేసి WhatsApp గ్రూప్‌లో చేరండి.",
+  infoTitle: "All important updates, reminders, and access links will be shared on WhatsApp.",
+  infoDetail: "లైవ్ మాస్టర్‌క్లాస్ లింక్ మరియు 5 ఫెస్టివ్ ఫ్రీబీస్ కోసం WhatsApp గ్రూప్‌లో తప్పకుండా చేరండి.",
+  badgeSession: "Live Session Link",
+  badgeFreebies: "5 Festive Freebies",
+  ctaLabel: "Join WhatsApp Group",
+  loadingLabel: "Loading WhatsApp Link...",
+  unavailableMessage:
+    "WhatsApp link not available right now. Please refresh this page in a moment.",
+  redirectCountdownPrefix: "Redirecting you to the WhatsApp group in",
+  redirectOpeningLabel: "Opening WhatsApp group...",
+  fallbackHint: "If the button doesn’t open, please check WhatsApp is installed on your device.",
+};
+
+export const englishThankYouCopy: ThankYouCopy = {
+  step1Label: "Step 1: Registered",
+  step2Label: "Step 2: Join WhatsApp",
+  title: "Registration Successful",
+  subtitle: "You’re all set. Please join WhatsApp for further updates.",
+  infoTitle: "All important updates, reminders, and access links will be shared on WhatsApp.",
+  infoDetail: "Please make sure to join the WhatsApp group to stay informed.",
+  badgeSession: "Live Session Link",
+  badgeFreebies: "5 Festive Freebies",
+  ctaLabel: "Join WhatsApp Group",
+  loadingLabel: "Loading WhatsApp Link...",
+  unavailableMessage:
+    "WhatsApp link not available right now. Please refresh this page in a moment.",
+  redirectCountdownPrefix: "Redirecting you to the WhatsApp group in",
+  redirectOpeningLabel: "Opening WhatsApp group...",
+  fallbackHint: "If the button doesn’t open, please check WhatsApp is installed on your device.",
 };

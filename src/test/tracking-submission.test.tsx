@@ -2,15 +2,25 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  DATE_SERVICE_URL,
   GOOGLE_SHEET_URL,
+  INTAKE_FB_URL,
   INTAKE_GA_URL,
-  THANKYOU_ENGLISH_URL,
-  THANKYOU_TELUGU_URL,
+  PAGE_CODE_FB,
+  PAGE_CODE_GA,
+  THANKYOU_ENGLISH_FB_URL,
+  THANKYOU_ENGLISH_GA_URL,
+  THANKYOU_TELUGU_FB_URL,
+  THANKYOU_TELUGU_GA_URL,
 } from "@/config/funnel";
-import { English } from "@/pages/English";
-import { Index } from "@/pages/Index";
-import { ThankYouEnglish } from "@/pages/ThankYouEnglish";
-import { ThankYouTelugu } from "@/pages/ThankYouTelugu";
+import { EnglishFb } from "@/pages/EnglishFb";
+import { EnglishGa } from "@/pages/EnglishGa";
+import { TeluguFb } from "@/pages/TeluguFb";
+import { TeluguGa } from "@/pages/TeluguGa";
+import { ThankYouEnglishFb } from "@/pages/ThankYouEnglishFb";
+import { ThankYouEnglishGa } from "@/pages/ThankYouEnglishGa";
+import { ThankYouTeluguFb } from "@/pages/ThankYouTeluguFb";
+import { ThankYouTeluguGa } from "@/pages/ThankYouTeluguGa";
 
 describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
   const fetchMock = vi.fn();
@@ -30,6 +40,14 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
         store.clear();
       },
     };
+  }
+
+  function fillAndSubmitLeadForm(name: string, email: string, phone: string, city: string) {
+    fireEvent.change(screen.getByPlaceholderText("First Name"), { target: { value: name } });
+    fireEvent.change(screen.getByPlaceholderText("Email"), { target: { value: email } });
+    fireEvent.change(screen.getByPlaceholderText("WhatsApp Number"), { target: { value: phone } });
+    fireEvent.change(screen.getByPlaceholderText("City"), { target: { value: city } });
+    fireEvent.click(screen.getByRole("button", { name: /SIGN UP FOR FREE NOW/i }));
   }
 
   beforeEach(() => {
@@ -62,7 +80,7 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
   });
 
   it("pushes GTM subscribe event when clicking a Register CTA", () => {
-    render(<Index />);
+    render(<TeluguGa />);
 
     const cta = screen.getAllByRole("link", { name: /REGISTER NOW FOR FREE/i })[0];
     if (!cta) throw new Error("Register CTA not found");
@@ -79,23 +97,9 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
     );
   });
 
-  it("sends lead to Pabbly, Google Sheet, fires GTM events, and redirects Telugu / to /ty", async () => {
-    render(<Index />);
-
-    fireEvent.change(screen.getByPlaceholderText("First Name"), {
-      target: { value: "Ravi" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("Email"), {
-      target: { value: "ravi@example.com" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("WhatsApp Number"), {
-      target: { value: "9876543210" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("City"), {
-      target: { value: "Hyderabad" },
-    });
-
-    fireEvent.click(screen.getByRole("button", { name: /SIGN UP FOR FREE NOW/i }));
+  it("sends lead to GA Pabbly, Google Sheet, fires GTM events, and redirects TeluguGa to /ty-tel-ga", async () => {
+    render(<TeluguGa />);
+    fillAndSubmitLeadForm("Ravi", "ravi@example.com", "9876543210", "Hyderabad");
 
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -111,65 +115,75 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
     );
     expect(window.dataLayer).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({ event: "add_to_cart" }),
-        expect.objectContaining({ event: "_form_submit", lead_email: "ravi@example.com" }),
+        expect.objectContaining({
+          event: "add_to_cart",
+          items: expect.arrayContaining([expect.objectContaining({ item_id: "FFC Telugu GA" })]),
+        }),
+        expect.objectContaining({
+          event: "_form_submit",
+          form_name: PAGE_CODE_GA,
+          lead_email: "ravi@example.com",
+        }),
       ]),
     );
-    expect(window.location.href).toContain(`${THANKYOU_TELUGU_URL}?`);
+    expect(window.location.href).toContain(`${THANKYOU_TELUGU_GA_URL}?`);
     expect(window.location.href).toContain("first_name=Ravi");
     expect(window.location.href).toContain("utm_campaign=ffc");
   });
 
-  it("redirects /english form submission to /ty-english", async () => {
-    render(<English />);
-
-    fireEvent.change(screen.getByPlaceholderText("First Name"), {
-      target: { value: "Anita" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("Email"), {
-      target: { value: "anita@example.com" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("WhatsApp Number"), {
-      target: { value: "9123456789" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("City"), {
-      target: { value: "Bengaluru" },
-    });
-
-    fireEvent.click(screen.getByRole("button", { name: /SIGN UP FOR FREE NOW/i }));
-
-    await waitFor(() => {
-      expect(window.location.href).toContain(`${THANKYOU_ENGLISH_URL}?`);
-    });
-  });
-
-  it("fires GTM purchase once and loads WhatsApp group link on ThankYouTelugu and ThankYouEnglish", async () => {
+  it("sends lead to FB Pabbly, Google Sheet, fires FB GTM events, and redirects TeluguFb to /ty-tel-fb", async () => {
     Object.defineProperty(window, "location", {
       configurable: true,
       value: {
         ...originalLocation,
-        href: "https://example.com/ty?payment_id=pay_123",
-        pathname: "/ty",
-        search: "?payment_id=pay_123",
+        href: "https://example.com/tel-fb",
+        pathname: "/tel-fb",
+        search: "",
       },
     });
 
-    const { unmount } = render(<ThankYouTelugu />);
+    render(<TeluguFb />);
+    fillAndSubmitLeadForm("Kiran", "kiran@example.com", "9876501234", "Vijayawada");
 
     await waitFor(() => {
-      const link = screen.getByRole("link", { name: /Join WhatsApp Group/i });
-      expect(link.getAttribute("href")).toBe("https://chat.whatsapp.com/testgroup");
+      expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
+    expect(fetchMock).toHaveBeenCalledWith(
+      INTAKE_FB_URL,
+      expect.objectContaining({ method: "POST", mode: "no-cors" }),
+    );
+    const pabblyCall = fetchMock.mock.calls.find(([url]) => url === INTAKE_FB_URL);
+    const pabblyBody = pabblyCall?.[1]?.body as URLSearchParams | undefined;
+    expect(pabblyBody?.get("utm_source")).toBe("fb");
+    expect(pabblyBody?.get("page_name")).toBe(PAGE_CODE_FB);
+    expect(fetchMock).toHaveBeenCalledWith(
+      GOOGLE_SHEET_URL,
+      expect.objectContaining({ method: "POST", mode: "no-cors" }),
+    );
     expect(window.dataLayer).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          event: "purchase",
-          transaction_id: "pay_123",
-          items: expect.arrayContaining([expect.objectContaining({ item_id: "FFC Telugu GA" })]),
+          event: "add_to_cart",
+          items: expect.arrayContaining([expect.objectContaining({ item_id: "FFC Telugu FB" })]),
+        }),
+        expect.objectContaining({
+          event: "_form_submit",
+          form_name: PAGE_CODE_FB,
+          lead_email: "kiran@example.com",
         }),
       ]),
     );
+    expect(window.location.href).toContain(`${THANKYOU_TELUGU_FB_URL}?`);
+  });
+
+  it("redirects EnglishGa to /ty-en-ga and EnglishFb to /ty-en-fb", async () => {
+    const { unmount } = render(<EnglishGa />);
+    fillAndSubmitLeadForm("Anita", "anita@example.com", "9123456789", "Bengaluru");
+
+    await waitFor(() => {
+      expect(window.location.href).toContain(`${THANKYOU_ENGLISH_GA_URL}?`);
+    });
 
     unmount();
 
@@ -177,24 +191,87 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
       configurable: true,
       value: {
         ...originalLocation,
-        href: "https://example.com/ty-english?payment_id=pay_456",
-        pathname: "/ty-english",
-        search: "?payment_id=pay_456",
+        href: "https://example.com/en-fb",
+        pathname: "/en-fb",
+        search: "",
       },
     });
 
-    render(<ThankYouEnglish />);
+    render(<EnglishFb />);
+    fillAndSubmitLeadForm("Suresh", "suresh@example.com", "9123456780", "Chennai");
 
     await waitFor(() => {
+      expect(window.location.href).toContain(`${THANKYOU_ENGLISH_FB_URL}?`);
+    });
+  });
+
+  it("fires GTM purchase once and loads matching WhatsApp group link on GA and FB thank-you pages", async () => {
+    const cases = [
+      {
+        Component: ThankYouTeluguGa,
+        path: "/ty-tel-ga?payment_id=pay_tel_ga",
+        txnId: "pay_tel_ga",
+        itemId: "FFC Telugu GA",
+        programCode: PAGE_CODE_GA,
+      },
+      {
+        Component: ThankYouTeluguFb,
+        path: "/ty-tel-fb?payment_id=pay_tel_fb",
+        txnId: "pay_tel_fb",
+        itemId: "FFC Telugu FB",
+        programCode: PAGE_CODE_FB,
+      },
+      {
+        Component: ThankYouEnglishGa,
+        path: "/ty-en-ga?payment_id=pay_en_ga",
+        txnId: "pay_en_ga",
+        itemId: "FFC English GA",
+        programCode: PAGE_CODE_GA,
+      },
+      {
+        Component: ThankYouEnglishFb,
+        path: "/ty-en-fb?payment_id=pay_en_fb",
+        txnId: "pay_en_fb",
+        itemId: "FFC English FB",
+        programCode: PAGE_CODE_FB,
+      },
+    ];
+
+    for (const testCase of cases) {
+      window.dataLayer = [];
+      fetchMock.mockClear();
+
+      Object.defineProperty(window, "location", {
+        configurable: true,
+        value: {
+          ...originalLocation,
+          href: `https://example.com${testCase.path}`,
+          pathname: testCase.path.split("?")[0],
+          search: `?${testCase.path.split("?")[1]}`,
+        },
+      });
+
+      const { unmount } = render(<testCase.Component />);
+
+      await waitFor(() => {
+        const link = screen.getByRole("link", { name: /Join WhatsApp Group/i });
+        expect(link.getAttribute("href")).toBe("https://chat.whatsapp.com/testgroup");
+      });
+
+      expect(fetchMock).toHaveBeenCalledWith(
+        `${DATE_SERVICE_URL}?programCode=${encodeURIComponent(testCase.programCode)}`,
+      );
       expect(window.dataLayer).toEqual(
         expect.arrayContaining([
           expect.objectContaining({
             event: "purchase",
-            transaction_id: "pay_456",
-            items: expect.arrayContaining([expect.objectContaining({ item_id: "FFC English GA" })]),
+            transaction_id: testCase.txnId,
+            items: expect.arrayContaining([expect.objectContaining({ item_id: testCase.itemId })]),
           }),
         ]),
       );
-    });
+
+      unmount();
+    }
   });
 });

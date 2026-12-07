@@ -1,10 +1,10 @@
-import { useRef } from "react";
+import { useRef, type ComponentType } from "react";
 
 import { BonusesSection } from "@/components/webinar/BonusesSection";
 import { FAQSection } from "@/components/webinar/FAQSection";
 import { FooterSection } from "@/components/webinar/FooterSection";
 import { GuaranteeSection } from "@/components/webinar/GuaranteeSection";
-import { HeroSection } from "@/components/webinar/HeroSection";
+import type { HeroSectionProps } from "@/components/webinar/HeroSection";
 import { HowItWorksSection } from "@/components/webinar/HowItWorksSection";
 import { LearnSection } from "@/components/webinar/LearnSection";
 import { MentorSection } from "@/components/webinar/MentorSection";
@@ -15,8 +15,13 @@ import { COUNTDOWN_DURATION_SECONDS, type CourseLandingContent } from "@/config/
 import { useCountdown } from "@/hooks/use-countdown";
 import { usePauseOnScrollOut, useVideoRegistry } from "@/hooks/use-video-registry";
 
-/** Shared course landing page layout parameterized by localized content copy. */
-export function CourseLandingPage({ content }: { content: CourseLandingContent }) {
+interface CourseLandingLayoutProps {
+  content: CourseLandingContent;
+  HeroComponent: ComponentType<HeroSectionProps>;
+}
+
+/** Shared course landing page layout parameterized by localized copy and page-specific Hero component. */
+export function CourseLandingLayout({ content, HeroComponent }: CourseLandingLayoutProps) {
   const { hours, minutes, seconds } = useCountdown(COUNTDOWN_DURATION_SECONDS);
   const heroSectionRef = useRef<HTMLElement | null>(null);
   const testimonialSectionRef = useRef<HTMLElement | null>(null);
@@ -28,7 +33,7 @@ export function CourseLandingPage({ content }: { content: CourseLandingContent }
 
   return (
     <main className="course-page">
-      <HeroSection
+      <HeroComponent
         sectionRef={heroSectionRef}
         content={content}
         registerPause={registerPause}

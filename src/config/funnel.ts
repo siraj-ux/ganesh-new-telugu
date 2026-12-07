@@ -15,6 +15,11 @@ export const INTAKE_FB_URL =
 export const GOOGLE_SHEET_URL =
   "https://script.google.com/macros/s/AKfycbzzZC_LXxQ9AOVnr6x1jKpOlwsN-iRKS5FSN6K1yB0DppkZYT6GXxmKuDlY2BqH-W4J/exec";
 
-export const THANKYOU_URL = "/ty";
-export const THANKYOU_TELUGU_URL = "/ty";
-export const THANKYOU_ENGLISH_URL = "/ty-english";
+export const THANKYOU_TELUGU_GA_URL = "/ty-tel-ga";
+export const THANKYOU_TELUGU_FB_URL = "/ty-tel-fb";
+export const THANKYOU_ENGLISH_GA_URL = "/ty-en-ga";
+export const THANKYOU_ENGLISH_FB_URL = "/ty-en-fb";
+
+export const THANKYOU_URL = THANKYOU_TELUGU_GA_URL;
+export const THANKYOU_TELUGU_URL = THANKYOU_TELUGU_GA_URL;
+export const THANKYOU_ENGLISH_URL = THANKYOU_ENGLISH_GA_URL;
