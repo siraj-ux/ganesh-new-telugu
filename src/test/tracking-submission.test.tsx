@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   DATE_SERVICE_URL,
+  ENGLISH_PABBLY_URL,
   GOOGLE_SHEET_URL,
-  INTAKE_FB_URL,
-  INTAKE_GA_URL,
   PAGE_CODE_FB,
   PAGE_CODE_GA,
+  TELUGU_PABBLY_URL,
   THANKYOU_ENGLISH_FB_URL,
   THANKYOU_ENGLISH_GA_URL,
   THANKYOU_TELUGU_FB_URL,
@@ -106,7 +106,7 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      INTAKE_GA_URL,
+      TELUGU_PABBLY_URL,
       expect.objectContaining({ method: "POST", mode: "no-cors" }),
     );
     expect(fetchMock).toHaveBeenCalledWith(
@@ -150,10 +150,10 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      INTAKE_FB_URL,
+      TELUGU_PABBLY_URL,
       expect.objectContaining({ method: "POST", mode: "no-cors" }),
     );
-    const pabblyCall = fetchMock.mock.calls.find(([url]) => url === INTAKE_FB_URL);
+    const pabblyCall = fetchMock.mock.calls.find(([url]) => url === TELUGU_PABBLY_URL);
     const pabblyBody = pabblyCall?.[1]?.body as URLSearchParams | undefined;
     expect(pabblyBody?.get("utm_source")).toBe("fb");
     expect(pabblyBody?.get("page_name")).toBe(PAGE_CODE_FB);
@@ -184,8 +184,17 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
     await waitFor(() => {
       expect(window.location.href).toContain(`${THANKYOU_ENGLISH_GA_URL}?`);
     });
+    expect(fetchMock).toHaveBeenCalledWith(
+      ENGLISH_PABBLY_URL,
+      expect.objectContaining({ method: "POST", mode: "no-cors" }),
+    );
+    expect(fetchMock).toHaveBeenCalledWith(
+      GOOGLE_SHEET_URL,
+      expect.objectContaining({ method: "POST", mode: "no-cors" }),
+    );
 
     unmount();
+    fetchMock.mockClear();
 
     Object.defineProperty(window, "location", {
       configurable: true,
@@ -203,6 +212,14 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
     await waitFor(() => {
       expect(window.location.href).toContain(`${THANKYOU_ENGLISH_FB_URL}?`);
     });
+    expect(fetchMock).toHaveBeenCalledWith(
+      ENGLISH_PABBLY_URL,
+      expect.objectContaining({ method: "POST", mode: "no-cors" }),
+    );
+    expect(fetchMock).toHaveBeenCalledWith(
+      GOOGLE_SHEET_URL,
+      expect.objectContaining({ method: "POST", mode: "no-cors" }),
+    );
   });
 
   it("fires GTM purchase once and loads matching WhatsApp group link on GA and FB thank-you pages", async () => {
