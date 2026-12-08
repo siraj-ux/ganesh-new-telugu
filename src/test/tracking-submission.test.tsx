@@ -5,8 +5,12 @@ import {
   DATE_SERVICE_URL,
   ENGLISH_PABBLY_URL,
   GOOGLE_SHEET_URL,
+  PAGE_CODE_EN_FB,
+  PAGE_CODE_EN_GA,
   PAGE_CODE_FB,
   PAGE_CODE_GA,
+  PAGE_CODE_TEL_FB,
+  PAGE_CODE_TEL_GA,
   TELUGU_PABBLY_URL,
   THANKYOU_ENGLISH_FB_URL,
   THANKYOU_ENGLISH_GA_URL,
@@ -48,6 +52,12 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
     fireEvent.change(screen.getByPlaceholderText("WhatsApp Number"), { target: { value: phone } });
     fireEvent.change(screen.getByPlaceholderText("City"), { target: { value: city } });
     fireEvent.click(screen.getByRole("button", { name: /SIGN UP FOR FREE NOW/i }));
+  }
+
+  function getParsedJsonBody(url: string) {
+    const match = fetchMock.mock.calls.find(([calledUrl]) => calledUrl === url);
+    expect(match).toBeDefined();
+    return JSON.parse(String(match?.[1]?.body)) as Record<string, string>;
   }
 
   beforeEach(() => {
@@ -97,7 +107,7 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
     );
   });
 
-  it("sends lead to GA Pabbly, Google Sheet, fires GTM events, and redirects TeluguGa to /ty-tel-ga", async () => {
+  it("sends lead JSON to Pabbly, Google Sheet, fires GTM events, and redirects TeluguGa to /ty-tel-ga", async () => {
     render(<TeluguGa />);
     fillAndSubmitLeadForm("Ravi", "ravi@example.com", "9876543210", "Hyderabad");
 
@@ -107,12 +117,40 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
 
     expect(fetchMock).toHaveBeenCalledWith(
       TELUGU_PABBLY_URL,
-      expect.objectContaining({ method: "POST", mode: "no-cors" }),
+      expect.objectContaining({
+        method: "POST",
+        mode: "cors",
+        headers: { "Content-Type": "application/json" },
+      }),
     );
+    const pabblyJson = getParsedJsonBody(TELUGU_PABBLY_URL);
+    expect(pabblyJson).toMatchObject({
+      page_code: PAGE_CODE_TEL_GA,
+      language: "Telugu",
+      source: "GA",
+      name: "Ravi",
+      email: "ravi@example.com",
+      phone: "919876543210",
+      city: "Hyderabad",
+      utm_source: "google",
+      utm_campaign: "ffc",
+      page_url: "https://example.com/?utm_source=google&utm_campaign=ffc",
+    });
+    expect(pabblyJson["received_at"]).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
+
     expect(fetchMock).toHaveBeenCalledWith(
       GOOGLE_SHEET_URL,
       expect.objectContaining({ method: "POST", mode: "no-cors" }),
     );
+    const sheetJson = getParsedJsonBody(GOOGLE_SHEET_URL);
+    expect(sheetJson).toMatchObject({
+      name: "Ravi",
+      email: "ravi@example.com",
+      phone: "9876543210",
+      city: "Hyderabad",
+      workshop_name: PAGE_CODE_GA,
+    });
+
     expect(window.dataLayer).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -131,7 +169,7 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
     expect(window.location.href).toContain("utm_campaign=ffc");
   });
 
-  it("sends lead to FB Pabbly, Google Sheet, fires FB GTM events, and redirects TeluguFb to /ty-tel-fb", async () => {
+  it("sends lead JSON to Pabbly, Google Sheet, fires FB GTM events, and redirects TeluguFb to /ty-tel-fb", async () => {
     Object.defineProperty(window, "location", {
       configurable: true,
       value: {
@@ -149,14 +187,16 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
       expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
-    expect(fetchMock).toHaveBeenCalledWith(
-      TELUGU_PABBLY_URL,
-      expect.objectContaining({ method: "POST", mode: "no-cors" }),
-    );
-    const pabblyCall = fetchMock.mock.calls.find(([url]) => url === TELUGU_PABBLY_URL);
-    const pabblyBody = pabblyCall?.[1]?.body as URLSearchParams | undefined;
-    expect(pabblyBody?.get("utm_source")).toBe("fb");
-    expect(pabblyBody?.get("page_name")).toBe(PAGE_CODE_FB);
+    const pabblyJson = getParsedJsonBody(TELUGU_PABBLY_URL);
+    expect(pabblyJson).toMatchObject({
+      page_code: PAGE_CODE_TEL_FB,
+      language: "Telugu",
+      source: "FB",
+      phone: "919876501234",
+      utm_source: "fb",
+      page_url: "https://example.com/tel-fb",
+    });
+
     expect(fetchMock).toHaveBeenCalledWith(
       GOOGLE_SHEET_URL,
       expect.objectContaining({ method: "POST", mode: "no-cors" }),
@@ -177,17 +217,20 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
     expect(window.location.href).toContain(`${THANKYOU_TELUGU_FB_URL}?`);
   });
 
-  it("redirects EnglishGa to /ty-en-ga and EnglishFb to /ty-en-fb", async () => {
+  it("sends English GA and English FB leads to Pabbly + Google Sheet and redirects cleanly", async () => {
+    expect(ENGLISH_PABBLY_URL).not.toBe(TELUGU_PABBLY_URL);
     const { unmount } = render(<EnglishGa />);
     fillAndSubmitLeadForm("Anita", "anita@example.com", "9123456789", "Bengaluru");
 
     await waitFor(() => {
       expect(window.location.href).toContain(`${THANKYOU_ENGLISH_GA_URL}?`);
     });
-    expect(fetchMock).toHaveBeenCalledWith(
-      ENGLISH_PABBLY_URL,
-      expect.objectContaining({ method: "POST", mode: "no-cors" }),
-    );
+    expect(getParsedJsonBody(ENGLISH_PABBLY_URL)).toMatchObject({
+      page_code: PAGE_CODE_EN_GA,
+      language: "Telugu",
+      source: "GA",
+      phone: "919123456789",
+    });
     expect(fetchMock).toHaveBeenCalledWith(
       GOOGLE_SHEET_URL,
       expect.objectContaining({ method: "POST", mode: "no-cors" }),
@@ -212,10 +255,12 @@ describe("GTM, Google Sheet, Pabbly, and Thank You integration", () => {
     await waitFor(() => {
       expect(window.location.href).toContain(`${THANKYOU_ENGLISH_FB_URL}?`);
     });
-    expect(fetchMock).toHaveBeenCalledWith(
-      ENGLISH_PABBLY_URL,
-      expect.objectContaining({ method: "POST", mode: "no-cors" }),
-    );
+    expect(getParsedJsonBody(ENGLISH_PABBLY_URL)).toMatchObject({
+      page_code: PAGE_CODE_EN_FB,
+      language: "Telugu",
+      source: "FB",
+      phone: "919123456780",
+    });
     expect(fetchMock).toHaveBeenCalledWith(
       GOOGLE_SHEET_URL,
       expect.objectContaining({ method: "POST", mode: "no-cors" }),

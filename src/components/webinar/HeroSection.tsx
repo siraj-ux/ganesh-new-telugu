@@ -11,8 +11,31 @@ import type { Product } from "@/utils/product-info";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function formatReceivedAt(date = new Date()): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")}`;
+}
+
+function toE164Phone(digits: string): string {
+  return digits.length === 10 ? `91${digits}` : digits;
+}
+
 export interface HeroFunnelConfig {
   pageName: string;
+  pageCode: string;
+  language: "Telugu" | "English";
+  source: "GA" | "FB";
   intakeUrl: string;
   defaultUtmSource: "ga" | "fb";
   product: Product;
@@ -103,22 +126,29 @@ export function HeroSection({
 
     funnel.onTrackLead?.({ email: cleanEmail, phone: cleanPhone, city: cleanCity });
 
-    const pabblyPayload: Record<string, string> = {
+    const pabblyPayload = {
+      received_at: formatReceivedAt(),
+      page_code: funnel.pageCode,
+      language: funnel.language,
+      source: funnel.source,
       name: cleanName,
-      first_name: cleanName,
       email: cleanEmail,
-      phone: cleanPhone,
-      whatsapp_number: cleanPhone,
+      phone: toE164Phone(cleanPhone),
       city: cleanCity,
+      webinar_start: "",
+      zoom_webinar_id: "",
+      zoom_status: "",
+      kit_status: "",
+      wa_status: "",
       utm_source: utmSource,
       utm_medium: track.utm_medium,
       utm_campaign: track.utm_campaign,
-      utm_term: track.utm_term,
       utm_content: track.utm_content,
+      utm_term: track.utm_term,
       gclid: track.gclid,
       fbclid: track.fbclid,
-      page_name: funnel.pageName,
-      weburl,
+      page_url: weburl,
+      error: "",
     };
 
     const sheetPayload = {
@@ -141,12 +171,13 @@ export function HeroSection({
 
     try {
       await Promise.all([
-        shouldSendLead(cleanEmail, cleanPhone)
+        shouldSendLead(cleanEmail, cleanPhone, funnel.pageCode)
           ? fetch(funnel.intakeUrl, {
               method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "application/x-www-form-urlencoded" },
-              body: new URLSearchParams(pabblyPayload),
+              mode: "cors",
+              keepalive: true,
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(pabblyPayload),
             })
           : Promise.resolve(),
         sendToGoogleSheet(sheetPayload),
@@ -155,7 +186,24 @@ export function HeroSection({
       console.error("Submission error:", err);
     }
 
-    const params = new URLSearchParams(pabblyPayload).toString();
+    const params = new URLSearchParams({
+      name: cleanName,
+      first_name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      whatsapp_number: cleanPhone,
+      city: cleanCity,
+      utm_source: utmSource,
+      utm_medium: track.utm_medium,
+      utm_campaign: track.utm_campaign,
+      utm_term: track.utm_term,
+      utm_content: track.utm_content,
+      gclid: track.gclid,
+      fbclid: track.fbclid,
+      page_name: funnel.pageName,
+      page_code: funnel.pageCode,
+      weburl,
+    }).toString();
     window.location.href = `${funnel.thankYouUrl}?${params}`;
   }
 
